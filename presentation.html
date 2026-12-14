@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>발표 자료 · Weather Style (OpenWeatherMap)</title>
+  <meta name="description" content="Weather Style — OpenWeatherMap 기반 날씨별 스마트 코디 추천 웹앱 발표 슬라이드" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%2338bdf8'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #07111d;
+      --bg-slide: #0b1929;
+      --bg-card: #12263d;
+      --bg-card-soft: rgba(24, 48, 76, 0.58);
+      --line: rgba(125, 211, 252, 0.18);
+      --line-strong: rgba(56, 189, 248, 0.45);
+      --ink: #f1f7fd;
+      --muted: #9bb4cc;
+      --accent: #38bdf8;
+      --accent-2: #7dd3fc;
+      --amber: #fbbf24;
+      --emerald: #34d399;
+      --rose: #fb7185;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      height: 100%;
+      font-family: 'IBM Plex Sans KR', 'Outfit', -apple-system, sans-serif;
+      background: radial-gradient(circle at 85% 15%, rgba(14, 165, 233, 0.18), transparent 45%), var(--bg-deep);
+      color: var(--ink);
+      overflow: hidden;
+    }
+
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.08);
+      z-index: 50;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 9%;
+      background: linear-gradient(90deg, #0ea5e9, #7dd3fc);
+      transition: width 0.28s ease;
+    }
+
+    .deck-shell {
+      height: 100%;
+      display: grid;
+      grid-template-rows: 1fr auto;
+      transition: grid-template-columns 0.25s ease;
+    }
+
+    body.notes-open .deck-shell {
+      grid-template-columns: minmax(0, 1fr) 360px;
+    }
+
+    .stage-area {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 24px 12px;
+      min-width: 0;
+      min-height: 0;
+    }
+
+    .slide-viewport {
+      width: min(100%, calc((100vh - 92px) * 16 / 9));
+      aspect-ratio: 16 / 9;
+      max-height: calc(100vh - 86px);
+      position: relative;
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 88% 20%, rgba(29, 97, 148, 0.34), transparent 42%),
+        radial-gradient(circle at 96% 85%, rgba(15, 62, 102, 0.42), transparent 36%),
+        var(--bg-slide);
+      border: 1px solid var(--line);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.58);
+      overflow: hidden;
+    }
+
+    .slide-viewport::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 6px;
+      background: linear-gradient(180deg, #38bdf8, #0284c7);
+      z-index: 5;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: clamp(24px, 3.6vw, 52px) clamp(28px, 4.4vw, 64px) clamp(44px, 4.5vw, 58px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      transform: translateX(24px);
+      pointer-events: none;
+      transition: opacity 0.26s ease, transform 0.26s ease;
+      overflow-y: auto;
+    }
+
+    .slide.active {
+      opacity: 1;
+      transform: translateX(0);
+      pointer-events: auto;
+      z-index: 2;
+    }
+
+    .slide-head {
+      margin-bottom: 14px;
+    }
+
+    .eyebrow {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(11px, 1vw, 14px);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+      margin: 0 0 8px;
+    }
+
+    .slide h1 {
+      font-size: clamp(32px, 4.2vw, 58px);
+      line-height: 1.1;
+      margin: 0;
+      letter-spacing: -0.03em;
+    }
+
+    .slide h2 {
+      font-size: clamp(24px, 2.8vw, 40px);
+      line-height: 1.18;
+      margin: 0;
+      letter-spacing: -0.025em;
+    }
+
+    .subtitle {
+      margin: 10px 0 0;
+      font-size: clamp(13px, 1.3vw, 18px);
+      color: var(--muted);
+      line-height: 1.55;
+      max-width: 78ch;
+    }
+
+    .slide-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: rgba(155, 180, 204, 0.72);
+      padding-top: 10px;
+      border-top: 1px solid rgba(125, 211, 252, 0.08);
+      flex-shrink: 0;
+    }
+
+    /* Layout Grids */
+    .split-hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.85fr;
+      gap: clamp(20px, 3vw, 44px);
+      align-items: center;
+      flex: 1;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(12px, 1.4vw, 20px);
+      flex: 1;
+      align-content: center;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(12px, 1.4vw, 18px);
+      flex: 1;
+      align-content: center;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(10px, 1.3vw, 18px);
+      align-content: center;
+    }
+
+    .card {
+      background: var(--bg-card-soft);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: clamp(14px, 1.6vw, 22px);
+      backdrop-filter: blur(8px);
+    }
+
+    .card.highlight {
+      border-color: var(--line-strong);
+      background: linear-gradient(155deg, rgba(14, 165, 233, 0.16), rgba(18, 38, 61, 0.78));
+    }
+
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: clamp(15px, 1.4vw, 20px);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card p {
+      margin: 0;
+      font-size: clamp(12px, 1.08vw, 15px);
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .num-tag {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      color: var(--accent);
+      font-size: clamp(14px, 1.3vw, 18px);
+      min-width: 28px;
+    }
+
+    .stat-num {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(28px, 3.4vw, 48px);
+      font-weight: 800;
+      color: var(--accent-2);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    /* Cover mock widget */
+    .hero-accent {
+      color: var(--accent-2);
+      display: block;
+      margin-top: 6px;
+    }
+
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 22px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: #dff4ff;
+    }
+
+    .preview-card {
+      background: linear-gradient(165deg, #132b46, #0d1f34);
+      border: 1px solid rgba(125, 211, 252, 0.28);
+      border-radius: 24px;
+      padding: clamp(18px, 2.2vw, 28px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .preview-temp {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(48px, 5.5vw, 76px);
+      font-weight: 800;
+      line-height: 1;
+      margin: 8px 0;
+    }
+
+    .outfit-chips {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .outfit-chip {
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(125, 211, 252, 0.22);
+      border-radius: 10px;
+      padding: 10px 12px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    /* Band rows & live simulator */
+    .bands-layout {
+      display: grid;
+      grid-template-columns: 1.25fr 0.9fr;
+      gap: 18px;
+      flex: 1;
+      align-items: center;
+    }
+
+    .band-table {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .band-item {
+      background: var(--bg-card-soft);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: clamp(12px, 1.05vw, 14px);
+    }
+
+    .band-item.current {
+      border-color: var(--amber);
+      background: rgba(251, 191, 36, 0.13);
+    }
+
+    .band-deg {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      color: var(--accent-2);
+      white-space: nowrap;
+    }
+
+    .sim-box {
+      background: linear-gradient(160deg, rgba(18, 38, 61, 0.92), rgba(10, 23, 38, 0.95));
+      border: 1px solid var(--line-strong);
+      border-radius: 18px;
+      padding: 16px 18px;
+    }
+
+    .sim-box input[type="range"] {
+      width: 100%;
+      accent-color: #38bdf8;
+      cursor: pointer;
+    }
+
+    .sim-toggles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 10px 0 12px;
+    }
+
+    .sim-toggle {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-family: inherit;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .sim-toggle.on {
+      background: rgba(56, 189, 248, 0.25);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .sim-output {
+      background: rgba(0, 0, 0, 0.26);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    /* Architecture pipeline */
+    .arch-flow {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      align-items: stretch;
+      margin-bottom: 14px;
+    }
+
+    .arch-node {
+      background: var(--bg-card-soft);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      position: relative;
+    }
+
+    .arch-step {
+      font-family: 'Outfit', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .bullet-list {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: clamp(12px, 1.05vw, 14px);
+      line-height: 1.6;
+    }
+
+    .signal-bar {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(251, 191, 36, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      color: #fde68a;
+      font-size: clamp(11px, 1vw, 13.5px);
+    }
+
+    .cta-links {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .cta-link {
+      display: block;
+      text-decoration: none;
+      color: var(--ink);
+      background: linear-gradient(145deg, rgba(14, 165, 233, 0.2), rgba(18, 38, 61, 0.8));
+      border: 1px solid var(--line-strong);
+      border-radius: 14px;
+      padding: 14px 16px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .cta-link:hover {
+      transform: translateY(-2px);
+      border-color: #fff;
+    }
+
+    .cta-link strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .cta-link span {
+      font-size: 12px;
+      color: var(--muted);
+      word-break: break-all;
+    }
+
+    /* Speaker Notes Drawer */
+    .notes-panel {
+      display: none;
+      background: #081320;
+      border-left: 1px solid var(--line);
+      padding: 20px 18px;
+      overflow-y: auto;
+      grid-row: 1 / 2;
+      grid-column: 2 / 3;
+    }
+
+    body.notes-open .notes-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .notes-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--accent-2);
+      font-weight: 600;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .notes-script {
+      font-size: 14px;
+      line-height: 1.75;
+      color: #e4effa;
+      white-space: pre-line;
+    }
+
+    .notes-cue {
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* Bottom Control Bar */
+    .control-bar {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 20px;
+      background: rgba(6, 14, 24, 0.92);
+      border-top: 1px solid rgba(125, 211, 252, 0.14);
+      backdrop-filter: blur(10px);
+      z-index: 30;
+    }
+
+    .ctrl-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ctrl-btn {
+      border: 1px solid rgba(125, 211, 252, 0.22);
+      background: rgba(18, 38, 61, 0.72);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .ctrl-btn:hover {
+      border-color: var(--accent);
+      background: rgba(14, 165, 233, 0.22);
+    }
+
+    .ctrl-btn.active {
+      background: var(--accent);
+      color: #06121e;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .slide-counter {
+      font-family: 'Outfit', sans-serif;
+      font-size: 13px;
+      color: var(--muted);
+      min-width: 68px;
+      text-align: center;
+    }
+
+    .timer-pill {
+      font-family: 'Outfit', sans-serif;
+      font-size: 12.5px;
+      color: var(--accent-2);
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.1);
+      cursor: pointer;
+    }
+
+    /* Overview Modal */
+    .overview-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 11, 19, 0.92);
+      backdrop-filter: blur(12px);
+      z-index: 60;
+      padding: 28px;
+      overflow-y: auto;
+      display: none;
+    }
+
+    .overview-modal.open {
+      display: block;
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 14px;
+      max-width: 1200px;
+      margin: 18px auto 0;
+    }
+
+    .overview-item {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: left;
+      color: var(--ink);
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .overview-item.current {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.35);
+    }
+
+    .overview-item span {
+      font-family: 'Outfit', sans-serif;
+      font-size: 12px;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .overview-item strong {
+      font-size: 15px;
+      line-height: 1.4;
+      display: block;
+    }
+
+    @media (max-width: 960px) {
+      body.notes-open .deck-shell {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr 200px auto;
+      }
+      .notes-panel {
+        grid-row: 2 / 3;
+        grid-column: 1 / -1;
+        border-left: 0;
+        border-top: 1px solid var(--line);
+      }
+      .split-hero, .bands-layout, .arch-flow, .grid-3, .cta-links {
+        grid-template-columns: 1fr;
+      }
+      .slide-viewport {
+        width: 100%;
+        height: 100%;
+        aspect-ratio: auto;
+      }
+    }
+
+    @media print {
+      @page {
+        size: 1280px 720px;
+        margin: 0;
+      }
+      html, body {
+        height: auto;
+        overflow: visible;
+        background: #0b1929 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .progress-track, .control-bar, .notes-panel, .overview-modal {
+        display: none !important;
+      }
+      .deck-shell, .stage-area {
+        display: block;
+        padding: 0;
+        height: auto;
+      }
+      .slide-viewport {
+        width: 100%;
+        max-height: none;
+        aspect-ratio: auto;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        overflow: visible;
+      }
+      .slide {
+        position: relative;
+        opacity: 1 !important;
+        transform: none !important;
+        pointer-events: auto;
+        width: 1280px;
+        height: 720px;
+        page-break-after: always;
+        break-after: page;
+        background: #0b1929;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+
+  <div class="deck-shell">
+    <main class="stage-area">
+      <div class="slide-viewport" id="slideViewport">
+
+        <!-- SLIDE 01: COVER -->
+        <section class="slide active" data-title="표지 · Weather Style" data-time="30초"
+          data-notes="안녕하세요, 김재호입니다. 오늘 발표할 프로젝트는 OpenWeatherMap API를 활용해 실시간 날씨와 오늘 입을 옷차림을 하나의 흐름으로 연결한 스마트 코디 웹 서비스, 'Weather Style'입니다. 기온 숫자만 보여주는 기존 날씨 앱에서 한 걸음 더 나아가, 사용자가 외출 직전 바로 행동으로 옮길 수 있는 의상과 필수 아이템을 제안하는 작업입니다."
+          data-cue="우측 서울 18° 코디 카드를 가리키며 '숫자에서 옷차림으로의 연결'을 강조하세요.">
+          <div class="split-hero">
+            <div>
+              <p class="eyebrow">PORTFOLIO PRESENTATION · JAEHO'S DEV</p>
+              <h1>Weather Style<span class="hero-accent">OpenWeatherMap</span></h1>
+              <p class="subtitle">기온 · 체감온도 · 습도 · 풍속 · 대기질(PM10/PM2.5) 데이터를<br />오늘의 옷차림과 상황별 필수 아이템으로 한 흐름에 연결한 웹 서비스</p>
+              <div class="meta-pills">
+                <span class="pill">발표자 · 김재호</span>
+                <span class="pill">React 18 · TypeScript · Vite</span>
+                <span class="pill">모바일 앱 · PC 웹 이원화</span>
+                <span class="pill">GitHub Pages 배포 완료</span>
+              </div>
+            </div>
+            <div class="preview-card">
+              <div style="font-size:14px;color:var(--muted)">🏙️ 서울 · Clear (맑음)</div>
+              <div class="preview-temp">18°</div>
+              <div style="font-size:13px;color:var(--accent-2)">오늘의 코디 · 쾌적함 (체감 17° · 습도 48%)</div>
+              <div class="outfit-chips">
+                <div class="outfit-chip">👕 긴팔티</div>
+                <div class="outfit-chip">👔 셔츠</div>
+                <div class="outfit-chip">🧥 얇은 가디건</div>
+                <div class="outfit-chip">👖 청바지 · 면바지</div>
+              </div>
+            </div>
+          </div>
+          <div class="slide-foot">
+            <span>Portfolio · Jaeho's Dev</span>
+            <span>01 / 11</span>
+          </div>
+        </section>
+
+        <!-- SLIDE 02: AGENDA -->
+        <section class="slide" data-title="발표 목차" data-time="25초"
+          data-notes="발표는 여섯 가지 순서로 진행하겠습니다. 먼저 왜 날씨와 옷차림을 한 화면에 합쳤는지 기획 의도를 말씀드리고, 주요 화면 구성과 6단계 기온 코디 결정 기준을 살펴봅니다. 이어서 실제 사용하며 개선한 UX와 오류 복구 설계, 기술 아키텍처와 품질 검증, 마지막으로 GitHub Pages에 배포된 라이브 시연 순으로 말씀드리겠습니다."
+          data-cue="전체 흐름(기획 → 코디 규칙 → UX 개선 → 아키텍처/검증 → 라이브 시연)만 짧게 짚고 넘어가세요.">
+          <div class="slide-head">
+            <p class="eyebrow">CONTENTS</p>
+            <h2>발표 목차</h2>
+            <p class="subtitle">문제 정의부터 코디 추천 알고리즘, UX 복구 설계, 테스트 및 배포까지 전 과정을 담았습니다.</p>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <h3><span class="num-tag">01</span> 기획 배경 및 목표</h3>
+              <p>기온 숫자를 넘어 '오늘 무엇을 입을지' 즉시 답하는 단일 흐름 설계</p>
+            </div>
+            <div class="card">
+              <h3><span class="num-tag">02</span> 주요 화면 구성</h3>
+              <p>한·영 도시 검색 · 실시간 날씨 · 대기질 · 코디 추천 · 5일 예보</p>
+            </div>
+            <div class="card">
+              <h3><span class="num-tag">03</span> 코디 결정 알고리즘</h3>
+              <p>6단계 기온 구간 베이스 의상 + 비·눈·미세먼지·강풍·더위 시그널</p>
+            </div>
+            <div class="card">
+              <h3><span class="num-tag">04</span> 사용성 개선 및 복구 UX</h3>
+              <p>스켈레톤 로딩, 미지원 도시 복구 경로, 최근 검색 및 즐겨찾기</p>
+            </div>
+            <div class="card">
+              <h3><span class="num-tag">05</span> 아키텍처 및 단위 테스트</h3>
+              <p>OpenWeatherMap 3종 API + 오프라인 폴백 엔진 + 도메인 테스트 검증</p>
+            </div>
+            <div class="card">
+              <h3><span class="num-tag">06</span> 모바일 · PC 이원화 및 시연</h3>
+              <p>폼팩터별 맞춤 레이아웃과 GitHub Pages 라이브 데모 시연</p>
+            </div>
+          </div>
+          <div class="slide-foot">
+            <span>Weather Style · OpenWeatherMap</span>
+            <span>02 / 11</span>
+          </div>
+        </section>
+
+        <!-- SLIDE 03: PROBLEM & OVERVIEW -->
+        <section class="slide" data-title="01 · 기획 배경 — 날씨와 옷을 한 장에" data-time="45초"
+          data-notes="우리가 매일 아침 날씨 앱을 켜는 진짜 이유는 기온 숫자를 외우기 위해서가 아니라 '오늘 어떤 옷을 입고 우산이나 마스크를 챙길지' 결정하기 위해서입니다. 기존에는 기온, 미세먼지, 강수 확률을 각각 따로 확인한 뒤 머릿속으로 옷차림을 다시 계산해야 했습니다. 그래서 저는 6개 기온 구간 코디 룰, 국내 10대 주요 도시, 5일 예보, 그리고 모바일과 PC 두 가지 화면을 하나의 끊김 없는 흐름으로 묶었습니다."
+          data-cue="4가지 핵심 숫자(6개 기온 룰, 10개 주요 도시, 5일 예보, 2개 디바이스 표면)를 강조하세요.">
+          <div class="slide-head">
+            <p class="eyebrow">01 · BACKGROUND &amp; GOAL</p>
+            <h2>날씨 확인에서 옷차림 결정까지 한 장에 두었습니다</h2>
+            <p class="subtitle">기온 · 습도 · 바람 · 미세먼지를 각각 따로 해석하는 번거로움을 없애고 외출 의사결정을 직관화했습니다.</p>
+          </div>
+          <div class="grid-4" style="margin: 10px 0;">
+            <div class="card highlight">
+              <div class="stat-num">6</div>
+              <h3>기온 구간 코디 룰</h3>
+              <p>5°C 미만 한파부터 25°C 이상 폭염까지 세분화</p>
+            </div>
+            <div class="card">
+              <div class="stat-num">10</div>
+              <h3>국내 주요 도시</h3>
+              <p>서울·부산·제주·강릉 등 한글/영문 즉시 탐색</p>
+            </div>
+            <div class="card">
+              <div class="stat-num">5일</div>
+              <h3>연속 예보 연동</h3>
+              <p>오늘 코디와 주간 최저·최고 기온 흐름을 함께 비교</p>
+            </div>
+            <div class="card">
+              <div class="stat-num">2</div>
+              <h3>모바일 · PC 표면</h3>
+              <p>손 안의 폰 규격과 데스크톱 2열 레이아웃 동시 지원</p>
+            </div>
+          </div>
+          <div class="card" style="padding:14px 18px;">
+            <p style="color:var(--ink);font-size:14px;">
+              <strong>핵심 가치:</strong> <span style="color:var(--accent-2)">도시 검색 → 실시간 날씨 · 대기질 파악 → 기온별 의상 + 필수 소지품 확인</span>이 스크롤/시선 이동 한 번에 끝나는 UX
+            </p>
+          </div>
+          <div class="slide-foot">
+            <span>01 · 기획 배경 및 목표</span>
+            <span>03 / 11</span>
+          </div>
+        </section>
+
+        <!-- SLIDE 04: 6 KEY SCREENS / MODULES -->
+        <section class="slide" data-title="02 · 주요 화면 구성" data-time="50초"
+          data-notes="서비스 화면은 크게 여섯 가지 기능 카드로 구성됩니다. 첫째, 한글과 영문을 모두 인식하는 도시 검색과 원클릭 퀵 시티 칩입니다. 둘째, 기온·체감온도·습도·풍속과 함께 날씨 상태에 따라 배경 그라데이션 톤이 자동으로 바뀌는 실시간 날씨 카드입니다. 셋째, PM10과 PM2.5 수치와 등급을 함께 보여주는 대기질 카드, 넷째, 추천 의상과 필수 아이템을 구분해 보여주는 코디 카드, 그리고 최근 검색·즐겨찾기와 스켈레톤 및 오류 복구 화면까지 빠짐없이 구현했습니다."
+          data-cue="단순 정상 화면뿐 아니라 '저장(최근/즐겨찾기)'과 '오류에서 돌아오는 길'까지 설계했다는 점을 짚어주세요.">
+          <div class="slide-head">
+            <p class="eyebrow">02 · FEATURE MODULES</p>
+            <h2>검색부터 대기질 · 코디 · 복구까지 6대 핵심 모듈</h2>
+            <p class="subtitle">정상 조회 경로뿐 아니라 반복 방문 단축과 예외 상황 복구 경로까지 화면에 담았습니다.</p>
+          </div>
+          <div class="grid-3">
+            <div class="card">
+              <h3>🔍 도시 검색 &amp; 퀵 시티</h3>
+              <p>한글('서울')·영문('Seoul') 대소문자 무관 검색 및 10대 도시 원클릭 칩 제공</p>
+            </div>
+            <div class="card">
+              <h3>🌤️ 실시간 날씨 &amp; 배경 톤</h3>
+              <p>기온·체감·습도·풍속 표시 및 맑음/비/눈/더위에 맞춘 동적 배경 테마 전환</p>
+            </div>
+            <div class="card">
+              <h3>😷 대기질 (PM10 · PM2.5)</h3>
+              <p>미세먼지·초미세먼지 수치와 4단계 등급(좋음~매우 나쁨) 동시 시각화</p>
+            </div>
+            <div class="card highlight">
+              <h3>🧥 스마트 코디 추천</h3>
+              <p>기온 구간별 기본 의상 4종 + 기상 특보/대기질 기반 상황 필수 아이템 결합</p>
+            </div>
+            <div class="card">
+              <h3>⭐ 최근 검색 · 즐겨찾기</h3>
+              <p>localStorage 기반으로 자주 찾는 도시를 고정하고 최근 조회 이력 즉시 재호출</p>
+            </div>
+            <div class="card">
+              <h3>🛡️ 스켈레톤 · 오류 복구 UX</h3>
+              <p>조회 중 쉬머 스켈레톤 표시 및 미지원 도시 입력 시 '서울로 복구' 안전 경로 제공</p>
+            </div>
+          </div>
+          <div class="slide-foot">
+            <span>02 · 주요 화면 구성</span>
+            <span>04 / 11</span>
+          </div>
+        </section>
+
+        <!-- SLIDE 05: OUTFIT ALGORITHM + LIVE SIMULATOR -->
+        <section class="slide" data-title="03 · 코디 결정 기준 (실시간 시뮬레이터)" data-time="60초"
+          data-notes="이 프로젝트의 핵심인 코디 결정 기준입니다. 기본 의상은 반올림 기온을 기준으로 5도 미만 한파부터 25도 이상 더위까지 6단계 구간으로 나누어 베이스 착장을 정합니다. 여기에 비나 눈이 오면 우산과 방수 아이템을, 미세먼지가 나쁨 이상이면 마스크를, 강풍이면 바람막이를, 맑고 더운 날엔 선글라스와 모자를 상황 시그널로 덧붙입니다. 우측 시뮬레이터에서 기온과 기상 조건을 바꾸면 추천 결과가 즉시 조합되는 것을 보실 수 있습니다."
+          data-cue="슬라이드 우측의 기온 슬라이더와 비·미세먼지·강풍 버튼을 직접 클릭해 실시간으로 코디가 바뀌는 모습을 보여주세요!">
+          <div class="slide-head">
+            <p class="eyebrow">03 · RECOMMENDATION ENGINE</p>
+            <h2>옷이 정해지는 기준 — 6단계 기온 밴드 + 상황 시그널</h2>
+            <p class="subtitle">기본 의상은 기온 구간으로 결정하고, 강수 · 미세먼지 · 강풍 · 자외선 시그널을 레이어로 결합합니다.</p>
+          </div>
+          <div class="bands-layout">
+            <div>
+              <div class="band-table" id="bandTable">
+                <div class="band-item" data-band="0"><span class="band-deg">&lt; 5°C</span><span>패딩 · 목도리 · 장갑</span></div>
+                <div class="band-item" data-band="1"><span class="band-deg">5 – 9°C</span><span>코트 · 자켓 · 니트</span></div>
+                <div class="band-item" data-band="2"><span class="band-deg">10 – 14°C</span><span>가디건 · 후드 · 청바지</span></div>
+                <div class="band-item current" data-band="3"><span class="band-deg">15 – 19°C</span><span>긴팔 · 셔츠 · 얇은 가디건</span></div>
+                <div class="band-item" data-band="4"><span class="band-deg">20 – 24°C</span><span>반팔 · 면바지 · 스니커즈</span></div>
+                <div class="band-item" data-band="5"><span class="band-deg">≥ 25°C</span><span>반팔 · 반바지 · 린넨</span></div>
+              </div>
+              <div class="signal-bar">
+                <strong>상황 시그널:</strong> 비·눈 → 우산·방수 &nbsp;|&nbsp; 미세먼지 나쁨 → 마스크 &nbsp;|&nbsp; 강풍(≥9m/s) → 바람막이 &nbsp;|&nbsp; 더위·맑음 → 선글라스·모자
+              </div>
+            </div>
+
+            <div class="sim-box">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                <strong style="font-size:14px;color:var(--accent-2)">⚡ 슬라이드 내 라이브 룰 테스트</strong>
+                <span id="simTempLabel" style="font-family:Outfit;font-size:22px;font-weight:800;">18°C · 쾌적함</span>
+              </div>
+              <input type="range" id="simTempRange" min="-5" max="33" value="18" aria-label="시뮬레이션 기온" />
+              <div class="sim-toggles">
+                <button type="button" class="sim-toggle" data-sig="rain">🌧️ 비·눈</button>
+                <button type="button" class="sim-toggle" data-sig="dust">😷 미세먼지 나쁨</button>
+                <button type="button" class="sim-toggle" data-sig="wind">💨 강풍</button>
+                <button type="button" class="sim-toggle on" data-sig="clear">☀️ 맑음</button>
+              </div>
+              <div class="sim-output" id="simOutput">
+                <div><strong>기본 의상:</strong> 긴팔 · 셔츠 · 얇은 가디건</div>
+                <div style="margin-top:4px;color:var(--accent-2)"><strong>추가 아이템:</strong> 해당 시그널 없음</div>
+              </div>
+            </div>
+          </div>
+          <div class="slide-foot">
+            <span>03 · 코디 결정 알고리즘</span>
+            <span>05 / 11</span>
+          </div>
+        </section>
+
+        <!-- SLIDE 06: ARCHITECTURE & FALLBACK -->
+        <section class="slide" data-title="04 · 시스템 아키텍처 & 무중단 폴백" data-time="50초"
+          data-notes="기술 아키텍처입니다. 프론트엔드는 React 18, TypeScript, Vite, Tailwind로 구축했고, 백엔드 프록시 서버에서는 OpenWeatherMap의 현재 날씨, 5일 예보, 대기오염 3가지 API를 통합 호출합니다. 특히 정적 호스팅 환경인 GitHub Pages나 API 키가 없는 환경에서도 화면이 멈추지 않도록 클라이언트 내부에 10개 주요 도시 샘플 폴백 엔진을 함께 설계하여 언제 어디서나 즉시 시연이 가능하도록 만들었습니다."
+          data-cue="'실시간 API 연동'과 '정적 배포용 오프라인 샘플 폴백' 이중 구조의 실용성을 강조하세요.">
+          <div class="slide-head">
+            <p class="eyebrow">04 · SYSTEM ARCHITECTURE</p>
+            <h2>OpenWeatherMap 3종 API 연동과 무중단 폴백 아키텍처</h2>
+            <p class="subtitle">API 프록시 서버 환경과 정적 웹(GitHub Pages) 환경 모두에서 끊김 없이 동작하도록 이중화했습니다.</p>
+          </div>
+          <div class="arch-flow">
+            <div class="arch-node">
+              <span class="arch-step">01 · UI Layer</span>
+              <h3>React 18 · TS · Vite</h3>
+              <p>모바일/PC 반응형 뷰, 날씨 테마 그라데이션, 스켈레톤 상태 렌더링</p>
+            </div>
+            <div class="arch-node">
+              <span class="arch-step">02 · Domain Logic</span>
+              <h3>코디 · 대기질 엔진</h3>
+              <p>6단계 기온 밴드 분류, PM10/PM2.5 최악 등급 판정, localStorage 저장소</p>
+            </div>
+            <div class="arch-node highlight">
+              <span class="arch-step">03 · Hybrid Data</span>
+              <h3>API + 샘플 폴백</h3>
+              <p><code>/api</code> 프록시 우선 호출 → 실패·정적 호스팅 시 10대 도시 내장 데이터 즉시 전환</p>
+            </div>
+            <div class="arch-node">
+              <span class="arch-step">04 · External API</span>
+              <h3>OpenWeatherMap</h3>
+              <p>Current Weather · 5-Day Forecast · Air Pollution 3개 엔드포인트 조합</p>
+            </div>
+          </div>
+          <div class="grid-2" style="flex:0;">
+            <div class="card" style="padding:13px 16px;">
+              <h3>🔐 API Key 보호 및 캐싱</h3>
+              <p>Node/Express 프록시 서버에서 환경변수(<code>OPENWEATHERMAP_API_KEY</code>)를 관리해 클라이언트 키 노출 방지</p>
+            </div>
+            <div class="card" style="padding:13px 16px;">
+              <h3>🌐 정적 배포(GitHub Pages) 100% 호환</h3>
+              <p>별도 백엔드 서버 없이도 포트폴리오와 모바일/PC 시연 모드가 즉시 동작하도록 경량 번들링</p>
+            </div>
+          </div>
+          <div class="slide-foot">
+            <span>04 · 시스템 아키텍처</span>
+            <span>06 / 11</span>
+          </div>
+        </section>
+
+        <!-- SLIDE 07: UX ITERATIONS -->
+        <section class="slide" data-title="05 · 써 보면서 고친 UX 개선점" data-time="50초"
+          data-notes="직접 여러 번 써 보면서 불편했던 지점들을 집중적으로 다듬었습니다. 첫째, 영문 도시명만 지원하면 국내 사용자가 불편하기 때문에 한글·영문·별칭 매핑 테이블을 구축했습니다. 둘째, 데이터 전환 시 화면이 깜빡이지 않도록 스켈레톤 로딩을 넣었습니다. 셋째, 지원하지 않는 해외 도시인 '파리' 등을 검색했을 때 에러로 멈추는 대신 안내 메시지와 함께 '서울로 돌아가기' 복구 버튼을 배치해 사용자 이탈을 막았습니다."
+          data-cue="개발자 관점의 기능 구현을 넘어 '실제 사용자 입장에서 고친 4가지 디테일'로 설명하면 설득력이 높습니다.">
+          <div class="slide-head">
+            <p class="eyebrow">05 · UX REFINEMENTS</p>
+            <h2>써 보면서 고친 부분 — 검색 · 대기 · 오류 복구 · 기억</h2>
+            <p class="subtitle">기능이 동작하는 것을 넘어, 막히는 순간에도 자연스럽게 다음 행동으로 이어지도록 개선했습니다.</p>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <h3>🇰🇷 한글 · 영문 양방향 도시 검색</h3>
+              <ul class="bullet-list">
+                <li><code>서울</code>, <code>Seoul</code>, <code>seoul</code> 모두 동일한 도시 키로 정규화 매핑</li>
+                <li>검색어 입력 없이도 한 번에 전환 가능한 상단 퀵 시티 바 제공</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>⏳ 로딩 스켈레톤 대기 피드백</h3>
+              <ul class="bullet-list">
+                <li>도시 전환 시 카드 레이아웃 높이를 유지하는 쉬머(Shimmer) 스켈레톤 적용</li>
+                <li>레이아웃 덜컹거림(CLS) 방지 및 응답 대기 체감 시간 단축</li>
+              </ul>
+            </div>
+            <div class="card highlight">
+              <h3>🔄 미지원 도시 입력 시 즉시 복구 경로</h3>
+              <ul class="bullet-list">
+                <li>예: <code>"파리" 도시를 찾을 수 없어요</code> 명확한 원인 안내</li>
+                <li><strong>[서울로 돌아가기]</strong> 원클릭 복구 버튼과 퀵 시티 칩으로 빈 화면 고립 방지</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>📌 최근 검색(MRU) &amp; 즐겨찾기 유지</h3>
+              <ul class="bullet-list">
+                <li>최근 조회 도시를 중복 없이 최신순(최대 6개)으로 자동 갱신</li>
+                <li>자주 확인하는 출퇴근/여행 도시를 별표(★) 즐겨찾기로 상단 고정</li>
+              </ul>
+            </div>
+          </div>
+          <div class="slide-foot">
+            <span>05 · 사용성 개선 및 오류 복구</span>
+            <span>07 / 11</span>
+          </div>
+        </section>
+
+        <!-- SLIDE 08: DUAL SURFACES (MOBILE vs PC) -->
+        <section class="slide" data-title="06 · 두 개의 화면 — 모바일 앱 & PC 웹" data-time="45초"
+          data-notes="같은 코디 추천 엔진을 공유하면서도 사용하는 기기 환경에 맞춰 두 가지 화면 규격을 분리해 설계했습니다. 외출 직전 한 손으로 보는 모바일 화면은 위에서 아래로 자연스럽게 읽히는 단일 카드 스트림과 날씨별 몰입형 배경을 적용했고, 책상 앞 브라우저에서 보는 PC 웹 화면은 좌측에 실시간 날씨와 대기질, 우측에 코디와 5일 가로 예보를 나란히 배치해 한눈에 비교할 수 있게 했습니다."
+          data-cue="단순히 가로 폭만 늘린 반응형이 아니라 모바일과 데스크톱의 '읽기 동선' 자체를 다르게 설계했음을 강조하세요.">
+          <div class="slide-head">
+            <p class="eyebrow">06 · DUAL SURFACES</p>
+            <h2>같은 하루, 다른 손 — 모바일 앱 규격과 PC 웹 레이아웃</h2>
+            <p class="subtitle">단순 크기 조절이 아닌, 디바이스별 시선 흐름에 맞춘 전용 정보 구조를 설계했습니다.</p>
+          </div>
+          <div class="grid-2">
+            <div class="card highlight">
+              <h3>📱 손 안의 화면 (Mobile App Surface)</h3>
+              <ul class="bullet-list">
+                <li><strong>단일 세로 흐름:</strong> 검색 → 퀵 시티 → 현재 날씨 → 대기질 → 코디 → 5일 예보</li>
+                <li><strong>날씨 몰입형 테마:</strong> 맑음·비·눈·폭염 상태에 따라 폰 쉘 전체 그라데이션 전환</li>
+                <li><strong>엄지 영역 최적화:</strong> 칩 버튼과 즐겨찾기 토글을 한 손 터치 동선에 배치</li>
+              </ul>
+            </div>
+            <div class="card highlight">
+              <h3>💻 책상 위의 화면 (PC Web Surface)</h3>
+              <ul class="bullet-list">
+                <li><strong>2열 대시보드 분할:</strong> 좌측(날씨·대기질 지표) + 우측(코디 그리드·5일 가로 예보)</li>
+                <li><strong>상단 고정 헤더 검색바:</strong> 스크롤 위치와 무관하게 즉시 다른 도시 비교 가능</li>
+                <li><strong>시연 내레이션 연동:</strong> 좌측 STEP 01~06 가이드 및 우측 핵심 포인트 패널 결합</li>
+              </ul>
+            </div>
+          </div>
+          <div class="slide-foot">
+            <span>06 · 모바일 · PC 표면 분리</span>
+            <span>08 / 11</span>
+          </div>
+        </section>
+
+        <!-- SLIDE 09: QUALITY, UNIT TESTS & DEPLOYMENT -->
+        <section class="slide" data-title="07 · 도메인 단위 테스트 및 배포 검증" data-time="50초"
+          data-notes="추천 규칙이 정확한지 검증하기 위해 도메인 로직에 대한 체계적인 단위 테스트와 정적 배포 검증도 함께 수행했습니다. 6단계 기온 경계값 반올림 테스트, PM10과 PM2.5 중 더 나쁜 등급을 기준으로 마스크를 추천하는 대기질 판정 테스트, 비·미세먼지·강풍이 동시에 발생할 때의 복합 시그널 테스트, 그리고 미지원 도시 복구 테스트까지 총 40개 단위 테스트 케이스를 모두 통과시켰으며, GitHub Pages 하위 경로에서도 모든 정적 자산이 깨지지 않도록 상대 경로 최적화를 완료했습니다."
+          data-cue="코디 규칙과 예외 처리가 감이 아니라 '40개 자동화 단위 테스트'로 검증되었다는 점은 큰 가산점 포인트입니다.">
+          <div class="slide-head">
+            <p class="eyebrow">07 · VERIFICATION &amp; DEPLOYMENT</p>
+            <h2>도메인 규칙 단위 테스트 검증 및 GitHub Pages 배포</h2>
+            <p class="subtitle">기온 경계값·대기질 등급·예외 복구 로직을 단위 테스트로 검증하고 정적 웹 배포를 완료했습니다.</p>
+          </div>
+          <div class="grid-3">
+            <div class="card">
+              <div class="stat-num" style="font-size:34px;">40 / 40</div>
+              <h3>단위 테스트 통과</h3>
+              <p>6개 기온 밴드 경계값(4.4°/4.6° 등), 복합 상황 시그널, 최근 검색 MRU, 비동기 예외 복구 검증</p>
+            </div>
+            <div class="card">
+              <div class="stat-num" style="font-size:34px;">0건</div>
+              <h3>정적 분석 이슈</h3>
+              <p>타입 안전성(TypeScript / Dart 모델링) 및 린트 규칙 준수로 런타임 오류 가능성 사전 차단</p>
+            </div>
+            <div class="card highlight">
+              <div class="stat-num" style="font-size:34px;">HTTP 200</div>
+              <h3>GitHub Pages 라이브</h3>
+              <p>하위 경로(<code>/weather-portfolio/</code>) 상대 경로 최적화 및 <code>.nojekyll</code> 적용으로 전 페이지 즉시 응답</p>
+            </div>
+          </div>
+          <div class="card" style="padding:12px 18px;margin-top:8px;">
+            <p style="font-size:13.5px;color:var(--ink);">
+              <strong>검증 시나리오 예시:</strong> <code>서울 18° 맑음 → 긴팔·셔츠·얇은 가디건</code> &nbsp;|&nbsp;
+              <code>강릉 2° 눈+강풍+미세먼지 나쁨 → 패딩·목도리·장갑 + 우산·방수·마스크·바람막이</code>
+            </p>
+          </div>
+          <div class="slide-foot">
+            <span>07 · 테스트 검증 및 배포</span>
+            <span>09 / 11</span>
+          </div>
+        </section>
+
+        <!-- SLIDE 10: LIVE DEMO SCENARIO -->
+        <section class="slide" data-title="08 · 라이브 시연 시나리오 (60초)" data-time="60초"
+          data-notes="이제 실제 배포된 사이트에서 1분 시연을 보여드리겠습니다. 첫째, 포트폴리오 홈에서 도시 칩을 눌러 서울 18도 쾌적 코디와 주간 예보가 즉시 전환되는 모습을 확인합니다. 둘째, 시연 페이지로 이동해 대구 29도 미세먼지 나쁨 상황에서 반팔 코디에 마스크와 선글라스가 함께 붙는지 확인합니다. 셋째, 없는 도시인 '파리'를 검색해 오류 복구 카드를 확인한 뒤, 상단 스위치로 모바일 앱과 PC 웹 레이아웃을 전환해 보겠습니다."
+          data-cue="아래 3개 카드 중 'PC 웹 시연 열기' 또는 '포트폴리오 홈 열기'를 클릭하면 새 탭에서 바로 라이브 시연이 열립니다!">
+          <div class="slide-head">
+            <p class="eyebrow">08 · LIVE DEMO FLOW</p>
+            <h2>라이브 시연 시나리오 — 클릭하면 바로 열립니다</h2>
+            <p class="subtitle">GitHub Pages에 배포된 실제 화면으로 검색 · 코디 · 대기질 · 복구 · 폼팩터 전환을 시연합니다.</p>
+          </div>
+          <div class="grid-4" style="margin-bottom:10px;">
+            <div class="card">
+              <span class="num-tag">STEP 1</span>
+              <h3>서울 18° 조회</h3>
+              <p>맑음 · 쾌적 구간 기본 의상 4종 및 5일 예보 확인</p>
+            </div>
+            <div class="card">
+              <span class="num-tag">STEP 2</span>
+              <h3>대구 · 강릉 비교</h3>
+              <p>대구(29°·미세먼지 나쁨→마스크) / 강릉(6°·눈→방한·방수) 시그널 확인</p>
+            </div>
+            <div class="card">
+              <span class="num-tag">STEP 3</span>
+              <h3>오류 복구 시연</h3>
+              <p>'파리' 검색 → 미지원 안내 카드 → [서울로 돌아가기] 즉시 복구</p>
+            </div>
+            <div class="card">
+              <span class="num-tag">STEP 4</span>
+              <h3>모바일 ↔ PC 전환</h3>
+              <p>상단 토글과 [자동 시연 재생]으로 두 화면 규격 비교</p>
+            </div>
+          </div>
+          <div class="cta-links">
+            <a class="cta-link" href="./" target="_blank" rel="noopener">
+              <strong>🏠 포트폴리오 홈 열기 ↗</strong>
+              <span>kim3080.github.io/weather-portfolio/</span>
+            </a>
+            <a class="cta-link" href="./demo.html?mode=pc" target="_blank" rel="noopener">
+              <strong>💻 PC 웹 시연 열기 ↗</strong>
+              <span>demo.html?mode=pc (자동 시연 포함)</span>
+            </a>
+            <a class="cta-link" href="./demo.html?mode=mobile" target="_blank" rel="noopener">
+              <strong>📱 모바일 앱 시연 열기 ↗</strong>
+              <span>demo.html?mode=mobile (폰 쉘 규격)</span>
+            </a>
+          </div>
+          <div class="slide-foot">
+            <span>08 · 라이브 시연</span>
+            <span>10 / 11</span>
+          </div>
+        </section>
+
+        <!-- SLIDE 11: CLOSING & Q&A -->
+        <section class="slide" data-title="마무리 및 Q&A" data-time="30초"
+          data-notes="이상으로 OpenWeatherMap 기반 스마트 코디 웹 서비스, Weather Style 발표를 마치겠습니다. 날씨 데이터를 단순한 숫자 나열이 아니라 사용자의 하루 옷차림이라는 실질적인 행동으로 연결하고, 오류 복구와 정적 배포 안정성까지 끝까지 책임지는 서비스를 만들고자 했습니다. 경청해 주셔서 감사합니다. 질문 있으시면 말씀해 주세요!"
+          data-cue="질의응답 시 예상 질문(API 키 노출 방지, 기온 구간 경계 처리, 오프라인 폴백 방식)을 떠올리며 여유 있게 마무리하세요.">
+          <div class="split-hero">
+            <div>
+              <p class="eyebrow">THANK YOU · Q&amp;A</p>
+              <h1>감사합니다</h1>
+              <p class="subtitle">날씨 숫자를 오늘의 옷차림으로 연결한 기록,<br /><strong>Weather Style (OpenWeatherMap)</strong> 발표를 마칩니다.</p>
+              <div class="meta-pills" style="margin-top:18px;">
+                <span class="pill">Q1 · API 키 보안 프록시 구조</span>
+                <span class="pill">Q2 · 6단계 기온 밴드 &amp; 복합 시그널</span>
+                <span class="pill">Q3 · 정적 배포 무중단 폴백 설계</span>
+              </div>
+            </div>
+            <div class="card highlight" style="display:grid;gap:12px;">
+              <h3>🔗 프로젝트 열람 링크</h3>
+              <p><strong>웹 사이트:</strong> <a href="./" target="_blank" rel="noopener" style="color:var(--accent-2)">kim3080.github.io/weather-portfolio/</a></p>
+              <p><strong>인터랙티브 시연:</strong> <a href="./demo.html?mode=pc" target="_blank" rel="noopener" style="color:var(--accent-2)">kim3080.github.io/weather-portfolio/demo.html</a></p>
+              <p><strong>GitHub 저장소:</strong> <a href="https://github.com/kim3080/weather-portfolio" target="_blank" rel="noopener" style="color:var(--accent-2)">github.com/kim3080/weather-portfolio</a></p>
+              <p><strong>PDF 다운로드:</strong> <a href="./jaeho-openweathermap-presentation.pdf" download style="color:var(--accent-2)">포트폴리오 요약 PDF 받기</a></p>
+            </div>
+          </div>
+          <div class="slide-foot">
+            <span>Jaeho's Dev · OpenWeatherMap Portfolio</span>
+            <span>11 / 11</span>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- SPEAKER NOTES PANEL -->
+    <aside class="notes-panel" id="notesPanel" aria-label="발표자 대본">
+      <div class="notes-badge">
+        <span id="notesSlideTitle">발표 대본</span>
+        <span id="notesTime">권장 30초</span>
+      </div>
+      <div class="notes-script" id="notesScript"></div>
+      <div class="notes-cue" id="notesCue"></div>
+      <div style="font-size:11.5px;color:var(--muted);margin-top:auto;">
+        단축키: <code>←/→</code> 슬라이드 이동 · <code>N</code> 대본 토글 · <code>O</code> 전체 목차 · <code>F</code> 전체화면 · <code>Ctrl+P</code> PDF 인쇄
+      </div>
+    </aside>
+
+    <!-- BOTTOM CONTROLS -->
+    <footer class="control-bar">
+      <div class="ctrl-group">
+        <a class="ctrl-btn" href="./">← 포트폴리오 홈</a>
+        <button type="button" class="ctrl-btn" id="overviewBtn" title="단축키 O">목차 (O)</button>
+        <span class="timer-pill" id="timerPill" title="클릭하여 타이머 초기화">⏱ 00:00</span>
+      </div>
+
+      <div class="ctrl-group">
+        <button type="button" class="ctrl-btn" id="prevBtn" aria-label="이전 슬라이드">← 이전</button>
+        <span class="slide-counter" id="slideCounter">01 / 11</span>
+        <button type="button" class="ctrl-btn" id="nextBtn" aria-label="다음 슬라이드">다음 →</button>
+      </div>
+
+      <div class="ctrl-group">
+        <button type="button" class="ctrl-btn" id="notesBtn" title="단축키 N">📜 발표 대본 (N)</button>
+        <button type="button" class="ctrl-btn" id="fullscreenBtn" title="단축키 F">⛶ 전체화면</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- SLIDE OVERVIEW MODAL -->
+  <div class="overview-modal" id="overviewModal" role="dialog" aria-label="슬라이드 전체 보기">
+    <div style="max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;">
+      <strong style="font-size:20px;">전체 슬라이드 목차 (클릭하여 이동)</strong>
+      <button type="button" class="ctrl-btn" id="closeOverviewBtn">닫기 (Esc)</button>
+    </div>
+    <div class="overview-grid" id="overviewGrid"></div>
+  </div>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const total = slides.length;
+      const progressBar = document.getElementById('progressBar');
+      const slideCounter = document.getElementById('slideCounter');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const notesBtn = document.getElementById('notesBtn');
+      const fullscreenBtn = document.getElementById('fullscreenBtn');
+      const overviewBtn = document.getElementById('overviewBtn');
+      const overviewModal = document.getElementById('overviewModal');
+      const overviewGrid = document.getElementById('overviewGrid');
+      const closeOverviewBtn = document.getElementById('closeOverviewBtn');
+      const notesSlideTitle = document.getElementById('notesSlideTitle');
+      const notesTime = document.getElementById('notesTime');
+      const notesScript = document.getElementById('notesScript');
+      const notesCue = document.getElementById('notesCue');
+      const timerPill = document.getElementById('timerPill');
+
+      let current = 0;
+      const initialHash = parseInt(location.hash.replace('#', ''), 10);
+      if (!Number.isNaN(initialHash) && initialHash >= 1 && initialHash <= total) {
+        current = initialHash - 1;
+      }
+
+      function pad(n) {
+        return String(n).padStart(2, '0');
+      }
+
+      function renderOverview() {
+        overviewGrid.innerHTML = slides
+          .map((s, idx) => {
+            const cls = idx === current ? 'overview-item current' : 'overview-item';
+            return `<button type="button" class="${cls}" data-idx="${idx}">
+              <span>SLIDE ${pad(idx + 1)} · ${s.dataset.time || ''}</span>
+              <strong>${s.dataset.title || ''}</strong>
+            </button>`;
+          })
+          .join('');
+      }
+
+      function goTo(index) {
+        current = Math.max(0, Math.min(total - 1, index));
+        slides.forEach((s, idx) => s.classList.toggle('active', idx === current));
+        slideCounter.textContent = `${pad(current + 1)} / ${pad(total)}`;
+        progressBar.style.width = `${((current + 1) / total) * 100}%`;
+        prevBtn.disabled = current === 0;
+        nextBtn.disabled = current === total - 1;
+
+        const activeSlide = slides[current];
+        notesSlideTitle.textContent = `${pad(current + 1)}. ${activeSlide.dataset.title || ''}`;
+        notesTime.textContent = `권장 ${activeSlide.dataset.time || '45초'}`;
+        notesScript.textContent = activeSlide.dataset.notes || '';
+        notesCue.innerHTML = `<strong>💡 발표 팁:</strong> ${activeSlide.dataset.cue || ''}`;
+
+        history.replaceState(null, '', `#${current + 1}`);
+        if (overviewModal.classList.contains('open')) {
+          renderOverview();
+        }
+      }
+
+      function toggleNotes() {
+        const open = document.body.classList.toggle('notes-open');
+        notesBtn.classList.toggle('active', open);
+      }
+
+      function toggleOverview(force) {
+        const shouldOpen = typeof force === 'boolean' ? force : !overviewModal.classList.contains('open');
+        overviewModal.classList.toggle('open', shouldOpen);
+        overviewBtn.classList.toggle('active', shouldOpen);
+        if (shouldOpen) renderOverview();
+      }
+
+      function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.();
+        } else {
+          document.exitFullscreen?.();
+        }
+      }
+
+      prevBtn.addEventListener('click', () => goTo(current - 1));
+      nextBtn.addEventListener('click', () => goTo(current + 1));
+      notesBtn.addEventListener('click', toggleNotes);
+      fullscreenBtn.addEventListener('click', toggleFullscreen);
+      overviewBtn.addEventListener('click', () => toggleOverview());
+      closeOverviewBtn.addEventListener('click', () => toggleOverview(false));
+
+      overviewGrid.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-idx]');
+        if (!btn) return;
+        goTo(Number(btn.dataset.idx));
+        toggleOverview(false);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+        if (e.key === 'Escape' && overviewModal.classList.contains('open')) {
+          toggleOverview(false);
+          return;
+        }
+        if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+          e.preventDefault();
+          goTo(current + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          goTo(current - 1);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          goTo(0);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          goTo(total - 1);
+        } else if (e.key === 'n' || e.key === 'N') {
+          toggleNotes();
+        } else if (e.key === 'o' || e.key === 'O') {
+          toggleOverview();
+        } else if (e.key === 'f' || e.key === 'F') {
+          toggleFullscreen();
+        }
+      });
+
+      // Presentation timer
+      let startSeconds = Date.now();
+      setInterval(() => {
+        const elapsed = Math.floor((Date.now() - startSeconds) / 1000);
+        const mins = pad(Math.floor(elapsed / 60));
+        const secs = pad(elapsed % 60);
+        timerPill.textContent = `⏱ ${mins}:${secs}`;
+      }, 1000);
+      timerPill.addEventListener('click', () => {
+        startSeconds = Date.now();
+        timerPill.textContent = '⏱ 00:00';
+      });
+
+      // Slide 05 Interactive Outfit Rule Simulator
+      const simRange = document.getElementById('simTempRange');
+      const simLabel = document.getElementById('simTempLabel');
+      const simOutput = document.getElementById('simOutput');
+      const bandItems = Array.from(document.querySelectorAll('#bandTable .band-item'));
+      const sigBtns = Array.from(document.querySelectorAll('.sim-toggle'));
+      const sigState = { rain: false, dust: false, wind: false, clear: true };
+
+      const bands = [
+        { check: (t) => t < 5, label: '매우 추움', base: '패딩 · 목도리 · 장갑' },
+        { check: (t) => t <= 9, label: '쌀쌀함', base: '코트 · 자켓 · 니트' },
+        { check: (t) => t <= 14, label: '선선함', base: '가디건 · 후드 · 청바지' },
+        { check: (t) => t <= 19, label: '쾌적함', base: '긴팔 · 셔츠 · 얇은 가디건' },
+        { check: (t) => t <= 24, label: '따뜻함', base: '반팔 · 면바지 · 스니커즈' },
+        { check: () => true, label: '더움', base: '반팔 · 반바지 · 린넨' },
+      ];
+
+      function updateSim() {
+        const temp = Number(simRange.value);
+        const idx = bands.findIndex((b) => b.check(temp));
+        const band = bands[idx];
+        simLabel.textContent = `${temp}°C · ${band.label}`;
+        bandItems.forEach((el, i) => el.classList.toggle('current', i === idx));
+
+        const extras = [];
+        if (sigState.rain) extras.push('☂️ 우산 · 방수');
+        if (sigState.dust) extras.push('😷 마스크');
+        if (sigState.wind) extras.push('🧥 바람막이');
+        if (temp >= 25 && sigState.clear && !sigState.rain) extras.push('🕶️ 선글라스 · 모자');
+
+        simOutput.innerHTML = `
+          <div><strong>기본 의상:</strong> ${band.base}</div>
+          <div style="margin-top:4px;color:var(--accent-2)"><strong>추가 아이템:</strong> ${
+            extras.length ? extras.join(' / ') : '해당 시그널 없음'
+          }</div>
+        `;
+      }
+
+      simRange.addEventListener('input', updateSim);
+      sigBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.sig;
+          sigState[key] = !sigState[key];
+          if (key === 'rain' && sigState.rain) {
+            sigState.clear = false;
+          } else if (key === 'clear' && sigState.clear) {
+            sigState.rain = false;
+          }
+          sigBtns.forEach((b) => b.classList.toggle('on', sigState[b.dataset.sig]));
+          updateSim();
+        });
+      });
+
+      goTo(current);
+      updateSim();
+    })();
+  </script>
+</body>
+</html>
