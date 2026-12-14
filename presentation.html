@@ -11,19 +11,19 @@
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-deep: #07111d;
-      --bg-slide: #0b1929;
-      --bg-card: #12263d;
-      --bg-card-soft: rgba(24, 48, 76, 0.58);
-      --line: rgba(125, 211, 252, 0.18);
-      --line-strong: rgba(56, 189, 248, 0.45);
-      --ink: #f1f7fd;
-      --muted: #9bb4cc;
-      --accent: #38bdf8;
-      --accent-2: #7dd3fc;
-      --amber: #fbbf24;
-      --emerald: #34d399;
-      --rose: #fb7185;
+      --bg-deep: #eaf2fb;
+      --bg-slide: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-soft: rgba(255, 255, 255, 0.94);
+      --line: rgba(14, 116, 144, 0.16);
+      --line-strong: rgba(2, 132, 199, 0.42);
+      --ink: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-2: #0369a1;
+      --amber: #d97706;
+      --emerald: #059669;
+      --rose: #e11d48;
     }
 
     * {
@@ -34,9 +34,20 @@
       margin: 0;
       height: 100%;
       font-family: 'IBM Plex Sans KR', 'Outfit', -apple-system, sans-serif;
-      background: radial-gradient(circle at 85% 15%, rgba(14, 165, 233, 0.18), transparent 45%), var(--bg-deep);
+      background:
+        radial-gradient(circle at 85% 12%, rgba(56, 189, 248, 0.22), transparent 46%),
+        radial-gradient(circle at 12% 88%, rgba(186, 230, 253, 0.5), transparent 42%),
+        var(--bg-deep);
       color: var(--ink);
       overflow: hidden;
+    }
+
+    code {
+      background: #eff6ff;
+      color: #0369a1;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 0.92em;
     }
 
     .progress-track {
@@ -45,14 +56,14 @@
       left: 0;
       right: 0;
       height: 4px;
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(15, 23, 42, 0.08);
       z-index: 50;
     }
 
     .progress-bar {
       height: 100%;
       width: 9%;
-      background: linear-gradient(90deg, #0ea5e9, #7dd3fc);
+      background: linear-gradient(90deg, #0284c7, #38bdf8);
       transition: width 0.28s ease;
     }
 
@@ -84,11 +95,11 @@
       position: relative;
       border-radius: 22px;
       background:
-        radial-gradient(circle at 88% 20%, rgba(29, 97, 148, 0.34), transparent 42%),
-        radial-gradient(circle at 96% 85%, rgba(15, 62, 102, 0.42), transparent 36%),
-        var(--bg-slide);
-      border: 1px solid var(--line);
-      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.58);
+        radial-gradient(circle at 88% 18%, rgba(186, 230, 253, 0.55), transparent 42%),
+        radial-gradient(circle at 95% 88%, rgba(224, 242, 254, 0.72), transparent 38%),
+        linear-gradient(180deg, #ffffff 0%, #f7fbff 100%);
+      border: 1px solid rgba(2, 132, 199, 0.2);
+      box-shadow: 0 24px 70px rgba(15, 23, 42, 0.11);
       overflow: hidden;
     }
 
@@ -134,7 +145,7 @@
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--accent-2);
+      color: var(--accent);
       margin: 0 0 8px;
     }
 
@@ -165,9 +176,9 @@
       justify-content: space-between;
       align-items: center;
       font-size: 12px;
-      color: rgba(155, 180, 204, 0.72);
+      color: #64748b;
       padding-top: 10px;
-      border-top: 1px solid rgba(125, 211, 252, 0.08);
+      border-top: 1px solid rgba(15, 23, 42, 0.08);
       flex-shrink: 0;
     }
 
@@ -208,12 +219,12 @@
       border: 1px solid var(--line);
       border-radius: 16px;
       padding: clamp(14px, 1.6vw, 22px);
-      backdrop-filter: blur(8px);
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
     }
 
-    .card.highlight {
+    .card.highlight, .arch-node.highlight {
       border-color: var(--line-strong);
-      background: linear-gradient(155deg, rgba(14, 165, 233, 0.16), rgba(18, 38, 61, 0.78));
+      background: linear-gradient(155deg, #e0f2fe, #f0f9ff);
     }
 
     .card h3 {
@@ -243,14 +254,14 @@
       font-family: 'Outfit', sans-serif;
       font-size: clamp(28px, 3.4vw, 48px);
       font-weight: 800;
-      color: var(--accent-2);
+      color: var(--accent);
       line-height: 1;
       margin-bottom: 8px;
     }
 
     /* Cover mock widget */
     .hero-accent {
-      color: var(--accent-2);
+      color: var(--accent);
       display: block;
       margin-top: 6px;
     }
@@ -269,17 +280,18 @@
       padding: 6px 12px;
       border-radius: 999px;
       font-size: 12px;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      color: #dff4ff;
+      font-weight: 500;
+      background: #e0f2fe;
+      border: 1px solid rgba(2, 132, 199, 0.28);
+      color: #0c4a6e;
     }
 
     .preview-card {
-      background: linear-gradient(165deg, #132b46, #0d1f34);
-      border: 1px solid rgba(125, 211, 252, 0.28);
+      background: linear-gradient(165deg, #f0f9ff, #e0f2fe);
+      border: 1px solid rgba(2, 132, 199, 0.28);
       border-radius: 24px;
       padding: clamp(18px, 2.2vw, 28px);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 20px 50px rgba(2, 132, 199, 0.12);
     }
 
     .preview-temp {
@@ -288,6 +300,7 @@
       font-weight: 800;
       line-height: 1;
       margin: 8px 0;
+      color: #0f172a;
     }
 
     .outfit-chips {
@@ -298,13 +311,15 @@
     }
 
     .outfit-chip {
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(125, 211, 252, 0.22);
+      background: #ffffff;
+      border: 1px solid rgba(2, 132, 199, 0.22);
       border-radius: 10px;
       padding: 10px 12px;
       text-align: center;
       font-size: 13px;
       font-weight: 500;
+      color: #0f172a;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
     }
 
     /* Band rows & live simulator */
@@ -332,11 +347,12 @@
       justify-content: space-between;
       gap: 10px;
       font-size: clamp(12px, 1.05vw, 14px);
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.03);
     }
 
     .band-item.current {
-      border-color: var(--amber);
-      background: rgba(251, 191, 36, 0.13);
+      border-color: #f59e0b;
+      background: #fffbeb;
     }
 
     .band-deg {
@@ -347,15 +363,16 @@
     }
 
     .sim-box {
-      background: linear-gradient(160deg, rgba(18, 38, 61, 0.92), rgba(10, 23, 38, 0.95));
+      background: linear-gradient(160deg, #f0f9ff, #e0f2fe);
       border: 1px solid var(--line-strong);
       border-radius: 18px;
       padding: 16px 18px;
+      box-shadow: 0 10px 28px rgba(2, 132, 199, 0.08);
     }
 
     .sim-box input[type="range"] {
       width: 100%;
-      accent-color: #38bdf8;
+      accent-color: #0284c7;
       cursor: pointer;
     }
 
@@ -368,7 +385,7 @@
 
     .sim-toggle {
       border: 1px solid var(--line);
-      background: rgba(255, 255, 255, 0.05);
+      background: #ffffff;
       color: var(--ink);
       border-radius: 999px;
       padding: 5px 10px;
@@ -378,13 +395,14 @@
     }
 
     .sim-toggle.on {
-      background: rgba(56, 189, 248, 0.25);
-      border-color: var(--accent);
-      color: #fff;
+      background: #0284c7;
+      border-color: #0284c7;
+      color: #ffffff;
     }
 
     .sim-output {
-      background: rgba(0, 0, 0, 0.26);
+      background: #ffffff;
+      border: 1px solid rgba(2, 132, 199, 0.18);
       border-radius: 12px;
       padding: 10px 12px;
       font-size: 13px;
@@ -406,11 +424,25 @@
       border-radius: 16px;
       padding: 16px;
       position: relative;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+    }
+
+    .arch-node h3 {
+      margin: 0 0 6px;
+      font-size: clamp(15px, 1.35vw, 19px);
+    }
+
+    .arch-node p {
+      margin: 0;
+      font-size: clamp(12px, 1.05vw, 14px);
+      color: var(--muted);
+      line-height: 1.55;
     }
 
     .arch-step {
       font-family: 'Outfit', sans-serif;
       font-size: 11px;
+      font-weight: 700;
       letter-spacing: 0.1em;
       color: var(--accent);
       text-transform: uppercase;
@@ -430,9 +462,9 @@
       margin-top: 10px;
       padding: 10px 14px;
       border-radius: 12px;
-      background: rgba(251, 191, 36, 0.1);
-      border: 1px solid rgba(251, 191, 36, 0.28);
-      color: #fde68a;
+      background: #fffbeb;
+      border: 1px solid rgba(217, 119, 6, 0.32);
+      color: #92400e;
       font-size: clamp(11px, 1vw, 13.5px);
     }
 
@@ -447,16 +479,18 @@
       display: block;
       text-decoration: none;
       color: var(--ink);
-      background: linear-gradient(145deg, rgba(14, 165, 233, 0.2), rgba(18, 38, 61, 0.8));
+      background: linear-gradient(145deg, #e0f2fe, #ffffff);
       border: 1px solid var(--line-strong);
       border-radius: 14px;
       padding: 14px 16px;
-      transition: transform 0.15s ease, border-color 0.15s ease;
+      box-shadow: 0 6px 18px rgba(2, 132, 199, 0.08);
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     .cta-link:hover {
       transform: translateY(-2px);
-      border-color: #fff;
+      border-color: #0284c7;
+      box-shadow: 0 10px 24px rgba(2, 132, 199, 0.16);
     }
 
     .cta-link strong {
@@ -474,7 +508,7 @@
     /* Speaker Notes Drawer */
     .notes-panel {
       display: none;
-      background: #081320;
+      background: #f8fbff;
       border-left: 1px solid var(--line);
       padding: 20px 18px;
       overflow-y: auto;
@@ -494,7 +528,7 @@
       justify-content: space-between;
       font-size: 12px;
       color: var(--accent-2);
-      font-weight: 600;
+      font-weight: 700;
       padding-bottom: 8px;
       border-bottom: 1px solid var(--line);
     }
@@ -502,17 +536,17 @@
     .notes-script {
       font-size: 14px;
       line-height: 1.75;
-      color: #e4effa;
+      color: #1e293b;
       white-space: pre-line;
     }
 
     .notes-cue {
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid var(--line);
+      background: #e0f2fe;
+      border: 1px solid rgba(2, 132, 199, 0.24);
       border-radius: 12px;
       padding: 10px 12px;
       font-size: 12.5px;
-      color: var(--muted);
+      color: #0c4a6e;
       line-height: 1.55;
     }
 
@@ -524,8 +558,8 @@
       justify-content: space-between;
       gap: 12px;
       padding: 10px 20px;
-      background: rgba(6, 14, 24, 0.92);
-      border-top: 1px solid rgba(125, 211, 252, 0.14);
+      background: rgba(255, 255, 255, 0.94);
+      border-top: 1px solid rgba(15, 23, 42, 0.1);
       backdrop-filter: blur(10px);
       z-index: 30;
     }
@@ -537,8 +571,8 @@
     }
 
     .ctrl-btn {
-      border: 1px solid rgba(125, 211, 252, 0.22);
-      background: rgba(18, 38, 61, 0.72);
+      border: 1px solid rgba(15, 23, 42, 0.15);
+      background: #ffffff;
       color: var(--ink);
       border-radius: 999px;
       padding: 6px 13px;
@@ -554,12 +588,12 @@
 
     .ctrl-btn:hover {
       border-color: var(--accent);
-      background: rgba(14, 165, 233, 0.22);
+      background: #f0f9ff;
     }
 
     .ctrl-btn.active {
       background: var(--accent);
-      color: #06121e;
+      color: #ffffff;
       border-color: var(--accent);
       font-weight: 700;
     }
@@ -575,10 +609,11 @@
     .timer-pill {
       font-family: 'Outfit', sans-serif;
       font-size: 12.5px;
+      font-weight: 600;
       color: var(--accent-2);
       padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(56, 189, 248, 0.1);
+      background: #e0f2fe;
       cursor: pointer;
     }
 
@@ -586,7 +621,7 @@
     .overview-modal {
       position: fixed;
       inset: 0;
-      background: rgba(5, 11, 19, 0.92);
+      background: rgba(241, 245, 249, 0.94);
       backdrop-filter: blur(12px);
       z-index: 60;
       padding: 28px;
@@ -615,16 +650,18 @@
       color: var(--ink);
       font-family: inherit;
       cursor: pointer;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
     }
 
     .overview-item.current {
       border-color: var(--accent);
-      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.35);
+      box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.3);
     }
 
     .overview-item span {
       font-family: 'Outfit', sans-serif;
       font-size: 12px;
+      font-weight: 700;
       color: var(--accent);
       display: block;
       margin-bottom: 6px;
@@ -665,7 +702,7 @@
       html, body {
         height: auto;
         overflow: visible;
-        background: #0b1929 !important;
+        background: #ffffff !important;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
@@ -695,7 +732,7 @@
         height: 720px;
         page-break-after: always;
         break-after: page;
-        background: #0b1929;
+        background: #ffffff;
       }
     }
   </style>
