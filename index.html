@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather Style</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%23b85c38'/></svg>" />
+  <meta name="description" content="Weather Style — 도시를 고르면 오늘 입을 옷이 바뀌는 사이트" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=IBM+Plex+Sans+KR:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script type="module" crossorigin src="./assets/main-C9dmRQj6.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/wardrobe-CPdOdTQD.js">
+  <link rel="stylesheet" crossorigin href="./assets/main-srkvUpaH.css">
+</head>
+<body>
+  <header class="top">
+    <a class="mark" href="#look">Weather Style</a>
+    <nav>
+      <a href="#day">오늘의 하루</a>
+      <a href="#surfaces">두 화면</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="open" id="look">
+      <div class="intro">
+        <p class="kicker">도시를 고르는 옷장</p>
+        <h1>밖에 맞춰<br />옷을 고릅니다</h1>
+        <p class="lede">슬라이드의 목차 대신, 이 사이트에서는 도시를 누르면 그 날의 옷이 바뀝니다. 기온 옆에 입을 옷을 붙여 두었습니다.</p>
+        <form id="cityForm" class="finder">
+          <label class="sr" for="cityInput">도시</label>
+          <input id="cityInput" name="city" type="search" placeholder="서울, 제주, 강릉…" autocomplete="off" />
+          <button type="submit">고르기</button>
+        </form>
+        <p id="note" class="note" role="status"></p>
+      </div>
+
+      <article class="look" aria-live="polite">
+        <p id="place" class="place">서울 · 맑음</p>
+        <p id="temp" class="temp">18°</p>
+        <p id="feel" class="feel">체감 17° · 습도 48% · 바람 2.4m/s</p>
+        <h2 id="lookTitle">쾌적한 날씨</h2>
+        <ul id="pieces" class="pieces"></ul>
+        <p class="extra-label">같이 챙길 것</p>
+        <ul id="extras" class="extras"></ul>
+        <p id="tip" class="tip"></p>
+      </article>
+    </section>
+
+    <section class="rail-wrap" aria-label="도시">
+      <div id="cityRail" class="rail"></div>
+    </section>
+
+    <section id="day" class="day">
+      <div class="day-copy">
+        <h2>고른 도시의 오늘</h2>
+        <p id="airCopy"></p>
+      </div>
+      <ol id="week" class="week"></ol>
+    </section>
+
+    <section id="surfaces" class="surfaces">
+      <div>
+        <h2>같은 하루, 다른 손</h2>
+        <p>손 안에서는 위에서 아래로 읽고, 책상에서는 날씨와 옷을 나란히 둡니다. 최근 검색과 즐겨찾기는 그 화면 안에서 남습니다.</p>
+      </div>
+      <div class="surface-links">
+        <a href="./demo.html?mode=mobile">
+          <strong>손 안의 화면</strong>
+          <span>폰 규격으로 도시를 넘기며 봅니다.</span>
+        </a>
+        <a href="./demo.html?mode=pc">
+          <strong>책상 위의 화면</strong>
+          <span>브라우저 너비에서 날씨와 코디를 나눕니다.</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Weather Style · OpenWeatherMap 샘플</p>
+    <div>
+      <a href="./jaeho-openweathermap-presentation.pdf" download>포트폴리오 PDF</a>
+      <a href="./jaeho-openweathermap-portfolio.pdf" download>배포용 PDF</a>
+    </div>
+  </footer>
+
+</body>
+</html>

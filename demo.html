@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>시연 · Weather Style</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%230ea5e9'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script type="module" crossorigin src="./assets/demo-5PX9Zu02.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/wardrobe-CPdOdTQD.js">
+  <link rel="stylesheet" crossorigin href="./assets/demo-DMMxoLgg.css">
+</head>
+<body>
+  <div class="topbar">
+    <a class="back" href="./">← 포트폴리오</a>
+    <div class="brand">
+      <strong>Weather Style</strong>
+      <span>날씨별 코디 · 시연</span>
+    </div>
+    <div class="top-actions">
+      <div class="mode-switch" role="tablist" aria-label="시연 모드">
+        <button type="button" id="modeMobile" class="mode-btn" data-mode="mobile">모바일 앱</button>
+        <button type="button" id="modePc" class="mode-btn active" data-mode="pc">PC 웹</button>
+      </div>
+      <span class="sample-badge">샘플 데이터</span>
+      <a class="live" href="./">포트폴리오 홈</a>
+    </div>
+  </div>
+
+  <div id="app" class="app mode-pc">
+    <aside class="stage-rail" aria-label="시연 단계">
+      <p class="rail-label">시연 플로우</p>
+      <ol id="steps" class="steps"></ol>
+      <button type="button" id="autoPlay" class="auto-btn">자동 시연 재생</button>
+      <p class="hint" id="hint">PC 웹 레이아웃에서 도시를 고르거나 자동 시연을 눌러 보세요.</p>
+    </aside>
+
+    <section class="stage">
+      <!-- Mobile app (phone) -->
+      <div class="phone-wrap" id="mobileStage" hidden>
+        <div class="phone" id="mobileShell">
+          <div class="notch" aria-hidden="true"></div>
+          <div class="phone-scroll" id="mobileScroll">
+            <div class="search-row mobile-search">
+              <input id="mobileSearchInput" type="search" placeholder="서울, 부산, 제주…" autocomplete="off" />
+              <button type="button" id="mobileSearchBtn" aria-label="검색">⌕</button>
+            </div>
+            <div class="quick" id="mobileQuick"></div>
+            <div class="memory" id="mobileMemory"></div>
+            <div id="mobileContent"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PC web (browser) -->
+      <div class="browser" id="pcStage">
+        <div class="browser-chrome" aria-hidden="true">
+          <div class="traffic"><span></span><span></span><span></span></div>
+          <div class="address"><span class="lock">🔒</span> kim3080.github.io/weather-portfolio/demo.html</div>
+        </div>
+        <div class="desktop-shell" id="pcShell">
+          <header class="site-header">
+            <div class="site-brand">
+              <h1>Weather Style</h1>
+              <p>날씨별 코디 · PC 웹</p>
+            </div>
+            <div class="search-row pc-search">
+              <input id="pcSearchInput" type="search" placeholder="서울, 부산, 제주… 또는 Seoul" autocomplete="off" />
+              <button type="button" id="pcSearchBtn">검색</button>
+            </div>
+          </header>
+          <div class="desktop-scroll" id="pcScroll">
+            <div class="quick" id="pcQuick"></div>
+            <div class="memory" id="pcMemory"></div>
+            <div id="pcContent" class="desktop-content"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="narration">
+      <p class="n-label">지금 보여 주는 것</p>
+      <h1 id="nTitle">도시 검색</h1>
+      <p id="nBody">PC 웹에서 한글·영문 검색과 퀵 시티로 날씨를 불러옵니다.</p>
+      <ul id="nPoints" class="n-points"></ul>
+    </aside>
+  </div>
+
+</body>
+</html>
