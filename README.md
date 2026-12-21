@@ -17,7 +17,7 @@
 ## 배포용 포트폴리오 PDF
 
 - **배포용 포트폴리오 PDF (A4 가로 5페이지)**: **[https://kim3080.github.io/weather-portfolio/jaeho-openweathermap-portfolio.pdf](https://kim3080.github.io/weather-portfolio/jaeho-openweathermap-portfolio.pdf)**
-- **발표 슬라이드 PDF (8페이지)**: **[https://kim3080.github.io/weather-portfolio/jaeho-openweathermap-presentation.pdf](https://kim3080.github.io/weather-portfolio/jaeho-openweathermap-presentation.pdf)**
+- **발표 슬라이드 PDF (11페이지)**: **[https://kim3080.github.io/weather-portfolio/jaeho-openweathermap-presentation.pdf](https://kim3080.github.io/weather-portfolio/jaeho-openweathermap-presentation.pdf)**
 
 ## 앱 소스코드
 

@@ -33,7 +33,9 @@
     html, body {
       margin: 0;
       height: 100%;
-      font-family: 'IBM Plex Sans KR', 'Outfit', -apple-system, sans-serif;
+      font-family: 'IBM Plex Sans KR', 'Noto Sans KR', 'Outfit', 'Malgun Gothic', -apple-system, sans-serif;
+      word-break: keep-all;
+      overflow-wrap: break-word;
       background:
         radial-gradient(circle at 85% 12%, rgba(56, 189, 248, 0.22), transparent 46%),
         radial-gradient(circle at 12% 88%, rgba(186, 230, 253, 0.5), transparent 42%),
@@ -768,7 +770,7 @@
 
         <!-- SLIDE 01: COVER -->
         <section class="slide active" data-title="표지 · Weather Style" data-time="30초"
-          data-notes="안녕하세요, 김재호입니다. 오늘 발표할 프로젝트는 OpenWeatherMap API를 활용해 실시간 날씨와 오늘 입을 옷차림을 하나의 흐름으로 연결한 스마트 코디 웹 서비스, 'Weather Style'입니다. 기온 숫자만 보여주는 기존 날씨 앱에서 한 걸음 더 나아가, 사용자가 외출 직전 바로 행동으로 옮길 수 있는 의상과 필수 아이템을 제안하는 작업입니다."
+          data-notes="안녕하세요, 신구대학교 컴퓨터소프트웨어학과 김재호입니다. 오늘 발표할 프로젝트는 OpenWeatherMap 날씨 데이터 구조를 활용해 기온과 대기질, 오늘 입을 옷차림을 하나의 흐름으로 연결한 스마트 코디 웹 서비스 'Weather Style'입니다. 기온 숫자만 보여주는 기존 날씨 화면에서 한 걸음 더 나아가, 외출 직전 바로 행동으로 옮길 수 있는 의상과 필수 소지품을 제안하는 작업입니다."
           data-cue="우측 서울 18° 코디 카드를 가리키며 '숫자에서 옷차림으로의 연결'을 강조하세요.">
           <div class="split-hero">
             <div>
@@ -776,8 +778,8 @@
               <h1>Weather Style<span class="hero-accent">OpenWeatherMap</span></h1>
               <p class="subtitle">기온 · 체감온도 · 습도 · 풍속 · 대기질(PM10/PM2.5) 데이터를<br />오늘의 옷차림과 상황별 필수 아이템으로 한 흐름에 연결한 웹 서비스</p>
               <div class="meta-pills">
-                <span class="pill">발표자 · 김재호</span>
-                <span class="pill">React 18 · TypeScript · Vite</span>
+                <span class="pill">발표자 · 김재호 (2024136091)</span>
+                <span class="pill">HTML5 · CSS3 · JS (Vite ES Module)</span>
                 <span class="pill">모바일 앱 · PC 웹 이원화</span>
                 <span class="pill">GitHub Pages 배포 완료</span>
               </div>
@@ -790,7 +792,7 @@
                 <div class="outfit-chip">👕 긴팔티</div>
                 <div class="outfit-chip">👔 셔츠</div>
                 <div class="outfit-chip">🧥 얇은 가디건</div>
-                <div class="outfit-chip">👖 청바지 · 면바지</div>
+                <div class="outfit-chip">👖 면바지</div>
               </div>
             </div>
           </div>
@@ -827,8 +829,8 @@
               <p>스켈레톤 로딩, 미지원 도시 복구 경로, 최근 검색 및 즐겨찾기</p>
             </div>
             <div class="card">
-              <h3><span class="num-tag">05</span> 아키텍처 및 단위 테스트</h3>
-              <p>OpenWeatherMap 3종 API + 오프라인 폴백 엔진 + 도메인 테스트 검증</p>
+              <h3><span class="num-tag">05</span> 아키텍처 및 품질 검증</h3>
+              <p>OpenWeatherMap 데이터 구조 기반 정적 시연 아키텍처 + 경계값·배포 QA</p>
             </div>
             <div class="card">
               <h3><span class="num-tag">06</span> 모바일 · PC 이원화 및 시연</h3>
@@ -926,25 +928,25 @@
 
         <!-- SLIDE 05: OUTFIT ALGORITHM + LIVE SIMULATOR -->
         <section class="slide" data-title="03 · 코디 결정 기준 (실시간 시뮬레이터)" data-time="60초"
-          data-notes="이 프로젝트의 핵심인 코디 결정 기준입니다. 기본 의상은 반올림 기온을 기준으로 5도 미만 한파부터 25도 이상 더위까지 6단계 구간으로 나누어 베이스 착장을 정합니다. 여기에 비나 눈이 오면 우산과 방수 아이템을, 미세먼지가 나쁨 이상이면 마스크를, 강풍이면 바람막이를, 맑고 더운 날엔 선글라스와 모자를 상황 시그널로 덧붙입니다. 우측 시뮬레이터에서 기온과 기상 조건을 바꾸면 추천 결과가 즉시 조합되는 것을 보실 수 있습니다."
-          data-cue="슬라이드 우측의 기온 슬라이더와 비·미세먼지·강풍 버튼을 직접 클릭해 실시간으로 코디가 바뀌는 모습을 보여주세요!">
+          data-notes="이 프로젝트의 핵심인 코디 결정 기준입니다. 기본 의상은 기온을 기준으로 5도 미만 한파부터 25도 이상 더위까지 6단계 구간으로 나누어 4종 베이스 착장을 정합니다. 여기에 비가 오면 우산과 방수자켓, 눈이 오면 방한부츠와 방수자켓, 미세먼지가 나쁨 이상이면 마스크(매우 나쁨 시 KF94), 강풍(7m/s 초과)이면 바람막이, 맑고 20도 초과이거나 25도 초과면 선글라스와 모자, 습도 80% 초과면 통풍 좋은 옷을 시그널로 덧붙입니다. 우측 시뮬레이터에서 실제 앱과 동일한 규칙이 즉시 동작하는 것을 확인하실 수 있습니다."
+          data-cue="슬라이드 우측의 기온 슬라이더와 비·눈·미세먼지·강풍·습도 버튼을 직접 클릭해 실시간으로 코디가 바뀌는 모습을 보여주세요!">
           <div class="slide-head">
             <p class="eyebrow">03 · RECOMMENDATION ENGINE</p>
             <h2>옷이 정해지는 기준 — 6단계 기온 밴드 + 상황 시그널</h2>
-            <p class="subtitle">기본 의상은 기온 구간으로 결정하고, 강수 · 미세먼지 · 강풍 · 자외선 시그널을 레이어로 결합합니다.</p>
+            <p class="subtitle">기본 의상 4종은 기온 구간으로 결정하고, 비·눈·미세먼지·강풍·자외선·습도 시그널을 레이어로 결합합니다.</p>
           </div>
           <div class="bands-layout">
             <div>
               <div class="band-table" id="bandTable">
-                <div class="band-item" data-band="0"><span class="band-deg">&lt; 5°C</span><span>패딩 · 목도리 · 장갑</span></div>
-                <div class="band-item" data-band="1"><span class="band-deg">5 – 9°C</span><span>코트 · 자켓 · 니트</span></div>
-                <div class="band-item" data-band="2"><span class="band-deg">10 – 14°C</span><span>가디건 · 후드 · 청바지</span></div>
-                <div class="band-item current" data-band="3"><span class="band-deg">15 – 19°C</span><span>긴팔 · 셔츠 · 얇은 가디건</span></div>
-                <div class="band-item" data-band="4"><span class="band-deg">20 – 24°C</span><span>반팔 · 면바지 · 스니커즈</span></div>
-                <div class="band-item" data-band="5"><span class="band-deg">≥ 25°C</span><span>반팔 · 반바지 · 린넨</span></div>
+                <div class="band-item" data-band="0"><span class="band-deg">&lt; 5°C</span><span>패딩 · 목도리 · 장갑 · 니트</span></div>
+                <div class="band-item" data-band="1"><span class="band-deg">5 – 9°C</span><span>코트 · 자켓 · 니트 · 긴팔티</span></div>
+                <div class="band-item" data-band="2"><span class="band-deg">10 – 14°C</span><span>가디건 · 후드 · 긴팔티 · 청바지</span></div>
+                <div class="band-item current" data-band="3"><span class="band-deg">15 – 19°C</span><span>긴팔티 · 셔츠 · 얇은 가디건 · 면바지</span></div>
+                <div class="band-item" data-band="4"><span class="band-deg">20 – 24°C</span><span>반팔티 · 얇은 셔츠 · 면바지 · 스니커즈</span></div>
+                <div class="band-item" data-band="5"><span class="band-deg">≥ 25°C</span><span>반팔티 · 반바지 · 린넨셔츠 · 샌들</span></div>
               </div>
               <div class="signal-bar">
-                <strong>상황 시그널:</strong> 비·눈 → 우산·방수 &nbsp;|&nbsp; 미세먼지 나쁨 → 마스크 &nbsp;|&nbsp; 강풍(≥9m/s) → 바람막이 &nbsp;|&nbsp; 더위·맑음 → 선글라스·모자
+                <strong>상황 시그널:</strong> 비 → 우산·방수자켓 &nbsp;|&nbsp; 눈 → 방한부츠·방수자켓 &nbsp;|&nbsp; 미세먼지 나쁨/매우 나쁨 → 마스크/KF94 &nbsp;|&nbsp; 강풍(&gt;7m/s) → 바람막이 &nbsp;|&nbsp; 맑음(&gt;20°)·&gt;25° → 선글라스·모자 &nbsp;|&nbsp; 습도(&gt;80%) → 통풍 좋은 옷
               </div>
             </div>
 
@@ -955,13 +957,15 @@
               </div>
               <input type="range" id="simTempRange" min="-5" max="33" value="18" aria-label="시뮬레이션 기온" />
               <div class="sim-toggles">
-                <button type="button" class="sim-toggle" data-sig="rain">🌧️ 비·눈</button>
+                <button type="button" class="sim-toggle" data-sig="rain">🌧️ 비</button>
+                <button type="button" class="sim-toggle" data-sig="snow">❄️ 눈</button>
                 <button type="button" class="sim-toggle" data-sig="dust">😷 미세먼지 나쁨</button>
-                <button type="button" class="sim-toggle" data-sig="wind">💨 강풍</button>
+                <button type="button" class="sim-toggle" data-sig="wind">💨 강풍(&gt;7m/s)</button>
+                <button type="button" class="sim-toggle" data-sig="humid">💧 습도(&gt;80%)</button>
                 <button type="button" class="sim-toggle on" data-sig="clear">☀️ 맑음</button>
               </div>
               <div class="sim-output" id="simOutput">
-                <div><strong>기본 의상:</strong> 긴팔 · 셔츠 · 얇은 가디건</div>
+                <div><strong>기본 의상:</strong> 긴팔티 · 셔츠 · 얇은 가디건 · 면바지</div>
                 <div style="margin-top:4px;color:var(--accent-2)"><strong>추가 아이템:</strong> 해당 시그널 없음</div>
               </div>
             </div>
@@ -972,45 +976,45 @@
           </div>
         </section>
 
-        <!-- SLIDE 06: ARCHITECTURE & FALLBACK -->
-        <section class="slide" data-title="04 · 시스템 아키텍처 & 무중단 폴백" data-time="50초"
-          data-notes="기술 아키텍처입니다. 프론트엔드는 React 18, TypeScript, Vite, Tailwind로 구축했고, 백엔드 프록시 서버에서는 OpenWeatherMap의 현재 날씨, 5일 예보, 대기오염 3가지 API를 통합 호출합니다. 특히 정적 호스팅 환경인 GitHub Pages나 API 키가 없는 환경에서도 화면이 멈추지 않도록 클라이언트 내부에 10개 주요 도시 샘플 폴백 엔진을 함께 설계하여 언제 어디서나 즉시 시연이 가능하도록 만들었습니다."
-          data-cue="'실시간 API 연동'과 '정적 배포용 오프라인 샘플 폴백' 이중 구조의 실용성을 강조하세요.">
+        <!-- SLIDE 06: ARCHITECTURE & STATIC DEPLOYMENT -->
+        <section class="slide" data-title="04 · 시스템 아키텍처 & 정적 배포 구조" data-time="50초"
+          data-notes="기술 구성과 아키텍처입니다. 포트폴리오 웹과 인터랙티브 시연은 HTML5, CSS3, JavaScript를 Vite ES Module로 번들링해 구성했습니다. 도메인 엔진은 6단계 기온 밴드와 PM10·PM2.5 최악 등급 판정, localStorage 상태 유지를 담당합니다. 데이터는 OpenWeatherMap의 Current Weather, 5-Day Forecast, Air Pollution 3종 구조를 기반으로 국내 10대 도시 시연 데이터를 내장해, GitHub Pages 정적 환경에서도 API 키 노출이나 서버 장애 없이 언제 어디서나 즉시 시연할 수 있습니다."
+          data-cue="정적 시연 웹(weather-portfolio)과 원본 앱 소스 저장소(OpenWeatherMap)를 분리해 배포 안정성과 열람성을 모두 확보했다는 점을 강조하세요.">
           <div class="slide-head">
             <p class="eyebrow">04 · SYSTEM ARCHITECTURE</p>
-            <h2>OpenWeatherMap 3종 API 연동과 무중단 폴백 아키텍처</h2>
-            <p class="subtitle">API 프록시 서버 환경과 정적 웹(GitHub Pages) 환경 모두에서 끊김 없이 동작하도록 이중화했습니다.</p>
+            <h2>OpenWeatherMap 데이터 구조 기반 경량 정적 아키텍처</h2>
+            <p class="subtitle">별도 백엔드나 API 키 노출 없이도 GitHub Pages에서 즉시 시연되도록 ES Module 정적 번들로 구성했습니다.</p>
           </div>
           <div class="arch-flow">
             <div class="arch-node">
               <span class="arch-step">01 · UI Layer</span>
-              <h3>React 18 · TS · Vite</h3>
-              <p>모바일/PC 반응형 뷰, 날씨 테마 그라데이션, 스켈레톤 상태 렌더링</p>
+              <h3>HTML5 · CSS3 · JS</h3>
+              <p>Vite ES Module 정적 번들, 모바일·PC 2종 표면, 날씨별 동적 테마 및 스켈레톤 UI</p>
             </div>
             <div class="arch-node">
               <span class="arch-step">02 · Domain Logic</span>
               <h3>코디 · 대기질 엔진</h3>
-              <p>6단계 기온 밴드 분류, PM10/PM2.5 최악 등급 판정, localStorage 저장소</p>
+              <p>6단계 기온 밴드, 6종 상황 시그널, PM10/PM2.5 최악 등급 판정, localStorage 저장소</p>
             </div>
             <div class="arch-node highlight">
-              <span class="arch-step">03 · Hybrid Data</span>
-              <h3>API + 샘플 폴백</h3>
-              <p><code>/api</code> 프록시 우선 호출 → 실패·정적 호스팅 시 10대 도시 내장 데이터 즉시 전환</p>
+              <span class="arch-step">03 · Data Model</span>
+              <h3>OpenWeatherMap 구조</h3>
+              <p>Current · 5-Day Forecast · Air Pollution 스키마 기반 국내 10대 도시 시연 데이터 내장</p>
             </div>
             <div class="arch-node">
-              <span class="arch-step">04 · External API</span>
-              <h3>OpenWeatherMap</h3>
-              <p>Current Weather · 5-Day Forecast · Air Pollution 3개 엔드포인트 조합</p>
+              <span class="arch-step">04 · Delivery</span>
+              <h3>GitHub Pages</h3>
+              <p>하위 경로(<code>/weather-portfolio/</code>) 상대 경로 최적화 및 <code>.nojekyll</code> 정적 배포</p>
             </div>
           </div>
           <div class="grid-2" style="flex:0;">
             <div class="card" style="padding:13px 16px;">
-              <h3>🔐 API Key 보호 및 캐싱</h3>
-              <p>Node/Express 프록시 서버에서 환경변수(<code>OPENWEATHERMAP_API_KEY</code>)를 관리해 클라이언트 키 노출 방지</p>
+              <h3>🔐 API 키 노출 방지 &amp; 저장소 분리</h3>
+              <p>공개 포트폴리오(<code>weather-portfolio</code>)는 무키 정적 시연으로 운영하고, 본 앱 소스(<code>OpenWeatherMap</code>)는 별도 저장소로 분리</p>
             </div>
             <div class="card" style="padding:13px 16px;">
               <h3>🌐 정적 배포(GitHub Pages) 100% 호환</h3>
-              <p>별도 백엔드 서버 없이도 포트폴리오와 모바일/PC 시연 모드가 즉시 동작하도록 경량 번들링</p>
+              <p>외부 서버 상태나 API 호출 제한과 무관하게 포트폴리오 · 모바일/PC 시연 · 발표 슬라이드가 즉시 동작</p>
             </div>
           </div>
           <div class="slide-foot">
@@ -1020,41 +1024,41 @@
         </section>
 
         <!-- SLIDE 07: UX ITERATIONS -->
-        <section class="slide" data-title="05 · 써 보면서 고친 UX 개선점" data-time="50초"
-          data-notes="직접 여러 번 써 보면서 불편했던 지점들을 집중적으로 다듬었습니다. 첫째, 영문 도시명만 지원하면 국내 사용자가 불편하기 때문에 한글·영문·별칭 매핑 테이블을 구축했습니다. 둘째, 데이터 전환 시 화면이 깜빡이지 않도록 스켈레톤 로딩을 넣었습니다. 셋째, 지원하지 않는 해외 도시인 '파리' 등을 검색했을 때 에러로 멈추는 대신 안내 메시지와 함께 '서울로 돌아가기' 복구 버튼을 배치해 사용자 이탈을 막았습니다."
-          data-cue="개발자 관점의 기능 구현을 넘어 '실제 사용자 입장에서 고친 4가지 디테일'로 설명하면 설득력이 높습니다.">
+        <section class="slide" data-title="05 · 닐슨 휴리스틱 기반 UX 개선" data-time="50초"
+          data-notes="직접 반복 사용하며 발견한 불편을 닐슨 사용성 휴리스틱 원칙에 맞춰 개선했습니다. 첫째, '사용자 언어와 시스템 일치' 원칙에 따라 한글과 영문·대소문자를 모두 인식하는 도시 검색과 퀵 시티 칩을 구현했습니다. 둘째, '시스템 상태 가시성'을 위해 전환 시 쉬머 스켈레톤 로딩을 적용했습니다. 셋째, '오류 인식과 복구 지원'으로 미지원 도시 '파리' 검색 시 원인을 안내하고 서울로 돌아가기 버튼을 배치했습니다. 넷째, '유연성과 효율성'을 위해 최근 검색과 즐겨찾기를 localStorage로 유지합니다."
+          data-cue="단순 기능 나열이 아니라 '닐슨 휴리스틱 4대 원칙 → 구체적 UX 개선'으로 연결해 설명하면 설득력이 높아집니다.">
           <div class="slide-head">
-            <p class="eyebrow">05 · UX REFINEMENTS</p>
-            <h2>써 보면서 고친 부분 — 검색 · 대기 · 오류 복구 · 기억</h2>
-            <p class="subtitle">기능이 동작하는 것을 넘어, 막히는 순간에도 자연스럽게 다음 행동으로 이어지도록 개선했습니다.</p>
+            <p class="eyebrow">05 · UX REFINEMENTS (NIELSEN HEURISTICS)</p>
+            <h2>닐슨 휴리스틱으로 다듬은 UX — 검색 · 대기 · 복구 · 기억</h2>
+            <p class="subtitle">기능 구현을 넘어, 실제 사용 중 막히는 지점을 사용성 원칙에 맞춰 네 가지로 개선했습니다.</p>
           </div>
           <div class="grid-2">
             <div class="card">
-              <h3>🇰🇷 한글 · 영문 양방향 도시 검색</h3>
+              <h3>🇰🇷 한글 · 영문 검색 <span style="font-size:12px;color:var(--accent-2)">(사용자 언어 일치)</span></h3>
               <ul class="bullet-list">
                 <li><code>서울</code>, <code>Seoul</code>, <code>seoul</code> 모두 동일한 도시 키로 정규화 매핑</li>
-                <li>검색어 입력 없이도 한 번에 전환 가능한 상단 퀵 시티 바 제공</li>
+                <li>입력 없이 원클릭으로 전환 가능한 국내 10대 도시 퀵 시티 바 제공</li>
               </ul>
             </div>
             <div class="card">
-              <h3>⏳ 로딩 스켈레톤 대기 피드백</h3>
+              <h3>⏳ 스켈레톤 로딩 <span style="font-size:12px;color:var(--accent-2)">(시스템 상태 가시성)</span></h3>
               <ul class="bullet-list">
-                <li>도시 전환 시 카드 레이아웃 높이를 유지하는 쉬머(Shimmer) 스켈레톤 적용</li>
-                <li>레이아웃 덜컹거림(CLS) 방지 및 응답 대기 체감 시간 단축</li>
+                <li>도시 전환 시 카드 높이를 유지하는 쉬머(Shimmer) 스켈레톤 적용</li>
+                <li>레이아웃 덜컹거림(CLS) 방지 및 전환 중 진행 상태 명확화</li>
               </ul>
             </div>
             <div class="card highlight">
-              <h3>🔄 미지원 도시 입력 시 즉시 복구 경로</h3>
+              <h3>🔄 미지원 도시 복구 <span style="font-size:12px;color:var(--accent-2)">(오류 인식 · 복구)</span></h3>
               <ul class="bullet-list">
-                <li>예: <code>"파리" 도시를 찾을 수 없어요</code> 명확한 원인 안내</li>
-                <li><strong>[서울로 돌아가기]</strong> 원클릭 복구 버튼과 퀵 시티 칩으로 빈 화면 고립 방지</li>
+                <li>예: <code>"파리" 도시를 찾을 수 없어요</code> 원인과 대안 명확 안내</li>
+                <li><strong>[서울로 돌아가기]</strong> 원클릭 복구 버튼과 퀵 시티로 빈 화면 고립 차단</li>
               </ul>
             </div>
             <div class="card">
-              <h3>📌 최근 검색(MRU) &amp; 즐겨찾기 유지</h3>
+              <h3>📌 최근 검색 · 즐겨찾기 <span style="font-size:12px;color:var(--accent-2)">(유연성 · 효율성)</span></h3>
               <ul class="bullet-list">
-                <li>최근 조회 도시를 중복 없이 최신순(최대 6개)으로 자동 갱신</li>
-                <li>자주 확인하는 출퇴근/여행 도시를 별표(★) 즐겨찾기로 상단 고정</li>
+                <li>최근 조회 도시를 중복 없이 최신순(최대 6개)으로 <code>localStorage</code> 저장</li>
+                <li>자주 확인하는 도시를 별표(★) 즐겨찾기로 상단 고정해 반복 탐색 단축</li>
               </ul>
             </div>
           </div>
@@ -1066,8 +1070,8 @@
 
         <!-- SLIDE 08: DUAL SURFACES (MOBILE vs PC) -->
         <section class="slide" data-title="06 · 두 개의 화면 — 모바일 앱 & PC 웹" data-time="45초"
-          data-notes="같은 코디 추천 엔진을 공유하면서도 사용하는 기기 환경에 맞춰 두 가지 화면 규격을 분리해 설계했습니다. 외출 직전 한 손으로 보는 모바일 화면은 위에서 아래로 자연스럽게 읽히는 단일 카드 스트림과 날씨별 몰입형 배경을 적용했고, 책상 앞 브라우저에서 보는 PC 웹 화면은 좌측에 실시간 날씨와 대기질, 우측에 코디와 5일 가로 예보를 나란히 배치해 한눈에 비교할 수 있게 했습니다."
-          data-cue="단순히 가로 폭만 늘린 반응형이 아니라 모바일과 데스크톱의 '읽기 동선' 자체를 다르게 설계했음을 강조하세요.">
+          data-notes="같은 코디 추천 엔진을 공유하면서도 사용하는 기기 환경에 맞춰 두 가지 화면 규격을 분리해 설계했습니다. 외출 직전 한 손으로 보는 모바일 화면은 세로 단일 카드 스트림과 2×2 코디 그리드, 세로 5일 예보, 날씨별 몰입형 배경을 적용했고, 책상 앞 브라우저에서 보는 PC 웹 화면은 좌측에 실시간 날씨와 대기질, 우측에 코디와 가로 5칸 예보를 나란히 배치해 한눈에 비교할 수 있게 했습니다."
+          data-cue="단순히 가로 폭만 늘린 반응형이 아니라 모바일과 데스크톱의 '읽기 동선'과 컴포넌트 배열 자체를 다르게 설계했음을 강조하세요.">
           <div class="slide-head">
             <p class="eyebrow">06 · DUAL SURFACES</p>
             <h2>같은 하루, 다른 손 — 모바일 앱 규격과 PC 웹 레이아웃</h2>
@@ -1077,17 +1081,17 @@
             <div class="card highlight">
               <h3>📱 손 안의 화면 (Mobile App Surface)</h3>
               <ul class="bullet-list">
-                <li><strong>단일 세로 흐름:</strong> 검색 → 퀵 시티 → 현재 날씨 → 대기질 → 코디 → 5일 예보</li>
-                <li><strong>날씨 몰입형 테마:</strong> 맑음·비·눈·폭염 상태에 따라 폰 쉘 전체 그라데이션 전환</li>
-                <li><strong>엄지 영역 최적화:</strong> 칩 버튼과 즐겨찾기 토글을 한 손 터치 동선에 배치</li>
+                <li><strong>단일 세로 흐름:</strong> 검색 → 퀵 시티 → 날씨 → 대기질 → 2×2 코디 → 세로 5일 예보</li>
+                <li><strong>날씨 몰입형 테마:</strong> 맑음·비·눈·더위 상태별 고대비 그라데이션 배경 전환</li>
+                <li><strong>엄지 영역 최적화:</strong> 퀵 시티 칩과 즐겨찾기 토글을 한 손 터치 동선에 배치</li>
               </ul>
             </div>
             <div class="card highlight">
               <h3>💻 책상 위의 화면 (PC Web Surface)</h3>
               <ul class="bullet-list">
-                <li><strong>2열 대시보드 분할:</strong> 좌측(날씨·대기질 지표) + 우측(코디 그리드·5일 가로 예보)</li>
+                <li><strong>2열 대시보드 분할:</strong> 좌측(날씨·대기질 지표) + 우측(4열 코디·5칸 가로 예보)</li>
                 <li><strong>상단 고정 헤더 검색바:</strong> 스크롤 위치와 무관하게 즉시 다른 도시 비교 가능</li>
-                <li><strong>시연 내레이션 연동:</strong> 좌측 STEP 01~06 가이드 및 우측 핵심 포인트 패널 결합</li>
+                <li><strong>시연 내레이션 연동:</strong> 좌측 STEP 01~06 가이드 및 우측 모드별 설명 패널 결합</li>
               </ul>
             </div>
           </div>
@@ -1097,40 +1101,42 @@
           </div>
         </section>
 
-        <!-- SLIDE 09: QUALITY, UNIT TESTS & DEPLOYMENT -->
-        <section class="slide" data-title="07 · 도메인 단위 테스트 및 배포 검증" data-time="50초"
-          data-notes="추천 규칙이 정확한지 검증하기 위해 도메인 로직에 대한 체계적인 단위 테스트와 정적 배포 검증도 함께 수행했습니다. 6단계 기온 경계값 반올림 테스트, PM10과 PM2.5 중 더 나쁜 등급을 기준으로 마스크를 추천하는 대기질 판정 테스트, 비·미세먼지·강풍이 동시에 발생할 때의 복합 시그널 테스트, 그리고 미지원 도시 복구 테스트까지 총 40개 단위 테스트 케이스를 모두 통과시켰으며, GitHub Pages 하위 경로에서도 모든 정적 자산이 깨지지 않도록 상대 경로 최적화를 완료했습니다."
-          data-cue="코디 규칙과 예외 처리가 감이 아니라 '40개 자동화 단위 테스트'로 검증되었다는 점은 큰 가산점 포인트입니다.">
+        <!-- SLIDE 09: QUALITY, VERIFICATION & DEPLOYMENT -->
+        <section class="slide" data-title="07 · 규칙 검증 · 크로스 표면 QA 및 배포" data-time="50초"
+          data-notes="포트폴리오와 시연 웹의 완성도를 높이기 위해 세 가지 축으로 품질 검증을 수행했습니다. 첫째, 6단계 기온 경계값과 PM10·PM2.5 최악 등급 판정, 비·눈·강풍·습도·자외선 복합 시그널이 실제 화면과 문서·시뮬레이터에서 100% 동일하게 동작하는지 교차 검증했습니다. 둘째, 모바일과 PC 두 화면에서 한글 어절 줄바꿈, 배경 대비, 키보드 포커스, 모드별 내레이션을 점검했습니다. 셋째, GitHub Pages 하위 경로에서 모든 페이지와 PDF 링크가 정상 응답하도록 배포 검증을 마쳤습니다."
+          data-cue="코드·웹·데모·PDF 전체가 동일한 규칙과 데이터로 일치하도록 QA했다는 점을 강조하세요.">
           <div class="slide-head">
             <p class="eyebrow">07 · VERIFICATION &amp; DEPLOYMENT</p>
-            <h2>도메인 규칙 단위 테스트 검증 및 GitHub Pages 배포</h2>
-            <p class="subtitle">기온 경계값·대기질 등급·예외 복구 로직을 단위 테스트로 검증하고 정적 웹 배포를 완료했습니다.</p>
+            <h2>도메인 규칙 교차 검증 · 표면 QA 및 GitHub Pages 배포</h2>
+            <p class="subtitle">코디 추천 규칙 일관성, 모바일·PC 레이아웃 및 접근성, 정적 배포 링크를 전수 점검했습니다.</p>
           </div>
           <div class="grid-3">
             <div class="card">
-              <div class="stat-num" style="font-size:34px;">40 / 40</div>
-              <h3>단위 테스트 통과</h3>
-              <p>6개 기온 밴드 경계값(4.4°/4.6° 등), 복합 상황 시그널, 최근 검색 MRU, 비동기 예외 복구 검증</p>
+              <div class="stat-num" style="font-size:32px;">6×6 규칙</div>
+              <h3>코디 · 대기질 로직 검증</h3>
+              <p>5°/10°/15°/20°/25° 기온 경계값, PM10·PM2.5 최악 등급 판정, 6종 상황 시그널 일관성 확인</p>
             </div>
             <div class="card">
-              <div class="stat-num" style="font-size:34px;">0건</div>
-              <h3>정적 분석 이슈</h3>
-              <p>타입 안전성(TypeScript / Dart 모델링) 및 린트 규칙 준수로 런타임 오류 가능성 사전 차단</p>
+              <div class="stat-num" style="font-size:32px;">2종 표면</div>
+              <h3>UI · 접근성 QA</h3>
+              <p>모바일 2×2 코디·세로 예보, 한글 어절 줄바꿈(<code>keep-all</code>), 배경 대비, 키보드 포커스 점검</p>
             </div>
             <div class="card highlight">
-              <div class="stat-num" style="font-size:34px;">HTTP 200</div>
+              <div class="stat-num" style="font-size:32px;">HTTP 200</div>
               <h3>GitHub Pages 라이브</h3>
-              <p>하위 경로(<code>/weather-portfolio/</code>) 상대 경로 최적화 및 <code>.nojekyll</code> 적용으로 전 페이지 즉시 응답</p>
+              <p>하위 경로(<code>/weather-portfolio/</code>) 상대 경로, <code>.nojekyll</code>, PDF·GitHub 클릭 링크 검증</p>
             </div>
           </div>
           <div class="card" style="padding:12px 18px;margin-top:8px;">
             <p style="font-size:13.5px;color:var(--ink);">
-              <strong>검증 시나리오 예시:</strong> <code>서울 18° 맑음 → 긴팔·셔츠·얇은 가디건</code> &nbsp;|&nbsp;
-              <code>강릉 2° 눈+강풍+미세먼지 나쁨 → 패딩·목도리·장갑 + 우산·방수·마스크·바람막이</code>
+              <strong>실제 시연 검증 예시:</strong>
+              <code>서울 18° 맑음 → 긴팔티·셔츠·얇은 가디건·면바지</code> &nbsp;|&nbsp;
+              <code>강릉 6° 눈 → 코트·자켓·니트·긴팔티 + 방한부츠·방수자켓</code> &nbsp;|&nbsp;
+              <code>대구 29° 나쁨 → 반팔티·반바지·린넨셔츠·샌들 + 마스크·선글라스·모자</code>
             </p>
           </div>
           <div class="slide-foot">
-            <span>07 · 테스트 검증 및 배포</span>
+            <span>07 · 검증 및 배포</span>
             <span>09 / 11</span>
           </div>
         </section>
@@ -1196,17 +1202,18 @@
               <h1>감사합니다</h1>
               <p class="subtitle">날씨 숫자를 오늘의 옷차림으로 연결한 기록,<br /><strong>Weather Style (OpenWeatherMap)</strong> 발표를 마칩니다.</p>
               <div class="meta-pills" style="margin-top:18px;">
-                <span class="pill">Q1 · API 키 보안 프록시 구조</span>
-                <span class="pill">Q2 · 6단계 기온 밴드 &amp; 복합 시그널</span>
-                <span class="pill">Q3 · 정적 배포 무중단 폴백 설계</span>
+                <span class="pill">Q1 · 정적 배포 &amp; 저장소 분리 설계</span>
+                <span class="pill">Q2 · 6단계 기온 밴드 &amp; 6종 상황 시그널</span>
+                <span class="pill">Q3 · 닐슨 휴리스틱 기반 UX 복구 설계</span>
               </div>
             </div>
-            <div class="card highlight" style="display:grid;gap:12px;">
+            <div class="card highlight" style="display:grid;gap:10px;">
               <h3>🔗 프로젝트 열람 링크</h3>
-              <p><strong>웹 사이트:</strong> <a href="./" target="_blank" rel="noopener" style="color:var(--accent-2)">kim3080.github.io/weather-portfolio/</a></p>
+              <p><strong>웹 포트폴리오:</strong> <a href="./" target="_blank" rel="noopener" style="color:var(--accent-2)">kim3080.github.io/weather-portfolio/</a></p>
               <p><strong>인터랙티브 시연:</strong> <a href="./demo.html?mode=pc" target="_blank" rel="noopener" style="color:var(--accent-2)">kim3080.github.io/weather-portfolio/demo.html</a></p>
-              <p><strong>GitHub 저장소:</strong> <a href="https://github.com/kim3080/weather-portfolio" target="_blank" rel="noopener" style="color:var(--accent-2)">github.com/kim3080/weather-portfolio</a></p>
-              <p><strong>PDF 다운로드:</strong> <a href="./weather-style-presentation.pdf" download style="color:var(--accent-2)">발표 슬라이드 PDF (11p) 받기</a></p>
+              <p><strong>포트폴리오 저장소:</strong> <a href="https://github.com/kim3080/weather-portfolio" target="_blank" rel="noopener" style="color:var(--accent-2)">github.com/kim3080/weather-portfolio</a></p>
+              <p><strong>앱 소스 저장소:</strong> <a href="https://github.com/2024136091-collab/OpenWeatherMap" target="_blank" rel="noopener" style="color:var(--accent-2)">github.com/2024136091-collab/OpenWeatherMap</a></p>
+              <p><strong>PDF 다운로드:</strong> <a href="./jaeho-openweathermap-presentation.pdf" download style="color:var(--accent-2)">발표 슬라이드 PDF (11p)</a> · <a href="./jaeho-openweathermap-portfolio.pdf" download style="color:var(--accent-2)">배포용 포트폴리오 PDF (5p)</a></p>
             </div>
           </div>
           <div class="slide-foot">
@@ -1246,7 +1253,8 @@
       </div>
 
       <div class="ctrl-group">
-        <a class="ctrl-btn" href="./weather-style-presentation.pdf" download>📄 PDF 저장</a>
+        <a class="ctrl-btn" href="./jaeho-openweathermap-presentation.pdf" download>📄 발표 PDF</a>
+        <a class="ctrl-btn" href="./jaeho-openweathermap-portfolio.pdf" download>📑 배포 PDF</a>
         <button type="button" class="ctrl-btn" id="notesBtn" title="단축키 N">📜 발표 대본 (N)</button>
         <button type="button" class="ctrl-btn" id="fullscreenBtn" title="단축키 F">⛶ 전체화면</button>
       </div>
@@ -1359,7 +1367,9 @@
       });
 
       document.addEventListener('keydown', (e) => {
-        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+        const tag = e.target.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        if (e.key === ' ' && (tag === 'BUTTON' || tag === 'A')) return;
         if (e.key === 'Escape' && overviewModal.classList.contains('open')) {
           toggleOverview(false);
           return;
@@ -1398,21 +1408,21 @@
         timerPill.textContent = '⏱ 00:00';
       });
 
-      // Slide 05 Interactive Outfit Rule Simulator
+      // Slide 05 Interactive Outfit Rule Simulator (100% synced with wardrobe engine)
       const simRange = document.getElementById('simTempRange');
       const simLabel = document.getElementById('simTempLabel');
       const simOutput = document.getElementById('simOutput');
       const bandItems = Array.from(document.querySelectorAll('#bandTable .band-item'));
       const sigBtns = Array.from(document.querySelectorAll('.sim-toggle'));
-      const sigState = { rain: false, dust: false, wind: false, clear: true };
+      const sigState = { rain: false, snow: false, dust: false, wind: false, humid: false, clear: true };
 
       const bands = [
-        { check: (t) => t < 5, label: '매우 추움', base: '패딩 · 목도리 · 장갑' },
-        { check: (t) => t <= 9, label: '쌀쌀함', base: '코트 · 자켓 · 니트' },
-        { check: (t) => t <= 14, label: '선선함', base: '가디건 · 후드 · 청바지' },
-        { check: (t) => t <= 19, label: '쾌적함', base: '긴팔 · 셔츠 · 얇은 가디건' },
-        { check: (t) => t <= 24, label: '따뜻함', base: '반팔 · 면바지 · 스니커즈' },
-        { check: () => true, label: '더움', base: '반팔 · 반바지 · 린넨' },
+        { check: (t) => t < 5, label: '매우 추움', base: '패딩 · 목도리 · 장갑 · 니트' },
+        { check: (t) => t < 10, label: '쌀쌀함', base: '코트 · 자켓 · 니트 · 긴팔티' },
+        { check: (t) => t < 15, label: '선선함', base: '가디건 · 후드 · 긴팔티 · 청바지' },
+        { check: (t) => t < 20, label: '쾌적함', base: '긴팔티 · 셔츠 · 얇은 가디건 · 면바지' },
+        { check: (t) => t < 25, label: '따뜻함', base: '반팔티 · 얇은 셔츠 · 면바지 · 스니커즈' },
+        { check: () => true, label: '더움', base: '반팔티 · 반바지 · 린넨셔츠 · 샌들' },
       ];
 
       function updateSim() {
@@ -1423,10 +1433,12 @@
         bandItems.forEach((el, i) => el.classList.toggle('current', i === idx));
 
         const extras = [];
-        if (sigState.rain) extras.push('☂️ 우산 · 방수');
         if (sigState.dust) extras.push('😷 마스크');
+        if (sigState.rain) extras.push('☂️ 우산 · 방수자켓');
+        if (sigState.snow) extras.push('🥾 방한부츠 · 방수자켓');
+        if (temp > 25 || (sigState.clear && temp > 20)) extras.push('🕶️ 선글라스 · 모자');
         if (sigState.wind) extras.push('🧥 바람막이');
-        if (temp >= 25 && sigState.clear && !sigState.rain) extras.push('🕶️ 선글라스 · 모자');
+        if (sigState.humid) extras.push('👗 통풍 좋은 옷');
 
         simOutput.innerHTML = `
           <div><strong>기본 의상:</strong> ${band.base}</div>
@@ -1443,8 +1455,13 @@
           sigState[key] = !sigState[key];
           if (key === 'rain' && sigState.rain) {
             sigState.clear = false;
+            sigState.snow = false;
+          } else if (key === 'snow' && sigState.snow) {
+            sigState.clear = false;
+            sigState.rain = false;
           } else if (key === 'clear' && sigState.clear) {
             sigState.rain = false;
+            sigState.snow = false;
           }
           sigBtns.forEach((b) => b.classList.toggle('on', sigState[b.dataset.sig]));
           updateSim();
