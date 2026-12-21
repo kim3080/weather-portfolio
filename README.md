@@ -14,10 +14,11 @@
 
 **[https://kim3080.github.io/weather-portfolio/demo.html](https://kim3080.github.io/weather-portfolio/demo.html)**
 
-## 배포용 포트폴리오 PDF
+## github.io 연계 UX/UI 포트폴리오 & 모바일 시연
 
-- **배포용 포트폴리오 PDF (A4 가로 5페이지)**: **[https://kim3080.github.io/weather-portfolio/jaeho-openweathermap-portfolio.pdf](https://kim3080.github.io/weather-portfolio/jaeho-openweathermap-portfolio.pdf)**
-- **발표 슬라이드 PDF (11페이지)**: **[https://kim3080.github.io/weather-portfolio/jaeho-openweathermap-presentation.pdf](https://kim3080.github.io/weather-portfolio/jaeho-openweathermap-presentation.pdf)**
+- **UX/UI 개선 웹 포트폴리오**: **[https://kim3080.github.io/Weatheroutfitmap/](https://kim3080.github.io/Weatheroutfitmap/)**
+- **Galaxy S24+ 모바일 UI 시연**: **[https://kim3080.github.io/Weatheroutfitmap/demo_s24_plus.html](https://kim3080.github.io/Weatheroutfitmap/demo_s24_plus.html)**
+- **UX/UI 가로형 웹 포트폴리오 (15p)**: **[https://kim3080.github.io/Weatheroutfitmap/owm_portfolio_landscape.html](https://kim3080.github.io/Weatheroutfitmap/owm_portfolio_landscape.html)**
 
 ## 앱 소스코드
 
