@@ -288,6 +288,91 @@
       color: #0c4a6e;
     }
 
+    .slide.cover-dark {
+      background:
+        radial-gradient(circle at 82% 18%, rgba(66, 93, 232, 0.3), transparent 46%),
+        radial-gradient(circle at 15% 88%, rgba(14, 165, 233, 0.2), transparent 42%),
+        linear-gradient(160deg, #0f172a 0%, #111c36 55%, #0b1224 100%) !important;
+      color: #f8fafc;
+    }
+
+    .slide.cover-dark .eyebrow {
+      color: #93c5fd;
+    }
+
+    .slide.cover-dark h1 {
+      color: #ffffff;
+    }
+
+    .slide.cover-dark .hero-accent {
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .slide.cover-dark .subtitle {
+      color: #cbd5e1;
+    }
+
+    .slide.cover-dark .pill {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(148, 163, 184, 0.28);
+      color: #e2e8f0;
+    }
+
+    .cover-stats-mini {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+      max-width: 520px;
+    }
+
+    .cover-stat-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .cover-stat-box strong {
+      display: block;
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(16px, 1.5vw, 20px);
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .cover-stat-box span {
+      display: block;
+      font-size: 11.5px;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+
+    .slide.cover-dark .preview-card {
+      background: linear-gradient(165deg, #0284c7 0%, #0ea5e9 55%, #38bdf8 100%);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      color: #ffffff;
+    }
+
+    .slide.cover-dark .preview-temp {
+      color: #ffffff;
+    }
+
+    .slide.cover-dark .outfit-chip {
+      background: rgba(15, 23, 42, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    .slide.cover-dark .slide-foot {
+      border-top-color: rgba(255, 255, 255, 0.14);
+      color: #94a3b8;
+    }
+
     .preview-card {
       background: linear-gradient(165deg, #f0f9ff, #e0f2fe);
       border: 1px solid rgba(2, 132, 199, 0.28);
@@ -769,25 +854,29 @@
       <div class="slide-viewport" id="slideViewport">
 
         <!-- SLIDE 01: COVER -->
-        <section class="slide active" data-title="표지 · Weather Style" data-time="30초"
+        <section class="slide active cover-dark" data-title="표지 · Weather Style" data-time="30초"
           data-notes="안녕하세요, 신구대학교 컴퓨터소프트웨어학과 김재호입니다. 오늘 발표할 프로젝트는 OpenWeatherMap 날씨 데이터 구조를 활용해 기온과 대기질, 오늘 입을 옷차림을 하나의 흐름으로 연결한 스마트 코디 웹 서비스 'Weather Style'입니다. 기온 숫자만 보여주는 기존 날씨 화면에서 한 걸음 더 나아가, 외출 직전 바로 행동으로 옮길 수 있는 의상과 필수 소지품을 제안하는 작업입니다."
           data-cue="우측 서울 18° 코디 카드를 가리키며 '숫자에서 옷차림으로의 연결'을 강조하세요.">
           <div class="split-hero">
             <div>
-              <p class="eyebrow">PORTFOLIO PRESENTATION · JAEHO'S DEV</p>
+              <p class="eyebrow">PORTFOLIO PRESENTATION · 신구대학교 컴퓨터소프트웨어학과</p>
               <h1>Weather Style<span class="hero-accent">OpenWeatherMap</span></h1>
               <p class="subtitle">기온 · 체감온도 · 습도 · 풍속 · 대기질(PM10/PM2.5) 데이터를<br />오늘의 옷차림과 상황별 필수 아이템으로 한 흐름에 연결한 웹 서비스</p>
               <div class="meta-pills">
                 <span class="pill">발표자 · 김재호 (2024136091)</span>
-                <span class="pill">HTML5 · CSS3 · JS (Vite ES Module)</span>
-                <span class="pill">모바일 앱 · PC 웹 이원화</span>
-                <span class="pill">GitHub Pages 배포 완료</span>
+                <span class="pill">2024136091@g.shingu.ac.kr</span>
+                <span class="pill">kim3080.github.io/weather-portfolio/</span>
+              </div>
+              <div class="cover-stats-mini">
+                <div class="cover-stat-box"><strong>6×6 규칙</strong><span>기온·기상 코디 엔진</span></div>
+                <div class="cover-stat-box"><strong>10개 도시 · 5일</strong><span>한·영 검색 및 예보</span></div>
+                <div class="cover-stat-box"><strong>모바일 · PC</strong><span>이원화 웹·앱 표면</span></div>
               </div>
             </div>
             <div class="preview-card">
-              <div style="font-size:14px;color:var(--muted)">🏙️ 서울 · Clear (맑음)</div>
+              <div style="font-size:14px;color:rgba(255,255,255,0.92);font-weight:600;">🏙️ 서울특별시 · Clear (맑음)</div>
               <div class="preview-temp">18°</div>
-              <div style="font-size:13px;color:var(--accent-2)">오늘의 코디 · 쾌적함 (체감 17° · 습도 48%)</div>
+              <div style="font-size:13.5px;color:#e0f2fe;font-weight:600;">오늘의 코디 · 쾌적함 (체감 17° · 습도 48% · 바람 2.4m/s)</div>
               <div class="outfit-chips">
                 <div class="outfit-chip">👕 긴팔티</div>
                 <div class="outfit-chip">👔 셔츠</div>
@@ -797,7 +886,7 @@
             </div>
           </div>
           <div class="slide-foot">
-            <span>Portfolio · Jaeho's Dev</span>
+            <span>김재호 (Jaeho's Dev) · 신구대학교 컴퓨터소프트웨어학과 · 2024136091</span>
             <span>01 / 11</span>
           </div>
         </section>
