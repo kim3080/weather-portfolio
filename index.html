@@ -3,102 +3,247 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Weather Style · Jaeho's Dev OpenWeatherMap 포트폴리오</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%23b85c38'/></svg>" />
-  <meta name="description" content="Weather Style — 도시를 고르면 기온·습도·바람·대기질에 맞춰 오늘 입을 옷이 바뀌는 스마트 코디 웹 포트폴리오 (김재호)" />
-  <meta name="author" content="김재호 (Jaeho's Dev)" />
+  <title>김재호 포트폴리오 · Weather Style (OpenWeatherMap)</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%230284c7'/></svg>" />
+  <meta name="description" content="신구대학교 컴퓨터소프트웨어학과 김재호 포트폴리오 — OpenWeatherMap 기반 날씨별 스마트 코디 추천 웹 서비스 Weather Style" />
+  <meta name="author" content="김재호 (Jaeho's Dev · 2024136091)" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Weather Style · Jaeho's Dev OpenWeatherMap" />
-  <meta property="og:description" content="도시를 고르면 오늘 입을 옷이 바뀌는 날씨별 코디 추천 웹 포트폴리오" />
+  <meta property="og:title" content="김재호 포트폴리오 · Weather Style (OpenWeatherMap)" />
+  <meta property="og:description" content="기온·습도·바람·대기질을 오늘의 옷차림으로 연결한 스마트 코디 웹 포트폴리오" />
   <meta property="og:url" content="https://kim3080.github.io/weather-portfolio/" />
   <meta property="og:image" content="https://kim3080.github.io/weather-portfolio/weather-portfolio-main-capture.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=IBM+Plex+Sans+KR:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <script type="module" crossorigin src="./assets/main-C9dmRQj6.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/wardrobe-CPdOdTQD.js">
   <link rel="stylesheet" crossorigin href="./assets/main-srkvUpaH.css">
 </head>
 <body>
   <header class="top">
-    <a class="mark" href="#look">Weather Style</a>
-    <nav>
-      <a href="#day">오늘의 하루</a>
-      <a href="#surfaces">두 화면</a>
-      <a href="./presentation.html">발표 슬라이드</a>
+    <a class="mark" href="#cover">
+      <span class="mark-dot" aria-hidden="true"></span>
+      <strong>Jaeho's Dev</strong>
+      <span>Weather Style Portfolio</span>
+    </a>
+    <nav aria-label="포트폴리오 목차">
+      <a href="#cover">메인 표지</a>
+      <a href="#day">실시간 체험</a>
+      <a href="#engine">코디 기준</a>
+      <a href="#ux">UX 개선</a>
+      <a href="#stack">기술 구성</a>
+      <a href="#surfaces">시연 · 자료</a>
     </nav>
+    <div class="top-cta">
+      <a class="btn btn-outline" href="./demo.html?mode=pc">실제 시연</a>
+      <a class="btn btn-primary" href="./presentation.html">발표 슬라이드</a>
+    </div>
   </header>
 
   <main>
-    <section class="open" id="look">
-      <div class="intro">
-        <p class="kicker">도시를 고르는 옷장</p>
-        <h1>밖에 맞춰<br />옷을 고릅니다</h1>
-        <p class="lede">슬라이드의 목차 대신, 이 사이트에서는 도시를 누르면 그 날의 옷이 바뀝니다. 기온 옆에 입을 옷을 붙여 두었습니다.</p>
-        <form id="cityForm" class="finder">
-          <label class="sr" for="cityInput">도시</label>
-          <input id="cityInput" name="city" type="search" placeholder="서울, 제주, 강릉…" autocomplete="off" />
-          <button type="submit">고르기</button>
-        </form>
-        <p id="note" class="note" role="status"></p>
-      </div>
+    <!-- PORTFOLIO MAIN COVER -->
+    <section class="cover" id="cover">
+      <div class="cover-inner">
+        <div class="intro">
+          <div class="cover-badges">
+            <span class="badge-strong">PORTFOLIO · 신구대학교 컴퓨터소프트웨어학과</span>
+            <span class="badge-soft">김재호 · 2024136091</span>
+          </div>
+          <h1 class="cover-title">
+            Jaeho's Dev
+            <span class="cover-accent">Weather Style · OpenWeatherMap</span>
+          </h1>
+          <p class="lede">
+            기온 · 체감온도 · 습도 · 풍속 · 대기질(PM10/PM2.5) 데이터를 해석해
+            <strong>오늘 입을 옷차림과 필수 소지품</strong>으로 바로 연결한 스마트 코디 웹 서비스 포트폴리오입니다.
+          </p>
 
-      <article class="look" aria-live="polite">
-        <p id="place" class="place">서울 · 맑음</p>
-        <p id="temp" class="temp">18°</p>
-        <p id="feel" class="feel">체감 17° · 습도 48% · 바람 2.4m/s</p>
-        <h2 id="lookTitle">쾌적한 날씨</h2>
-        <ul id="pieces" class="pieces"></ul>
-        <p class="extra-label">같이 챙길 것</p>
-        <ul id="extras" class="extras"></ul>
-        <p id="tip" class="tip"></p>
-      </article>
+          <div class="cover-actions">
+            <a class="btn btn-primary" href="./demo.html?mode=pc">💻 PC 웹 시연 열기</a>
+            <a class="btn btn-outline" href="./demo.html?mode=mobile">📱 모바일 앱 시연</a>
+            <a class="btn btn-outline" href="./presentation.html">📊 웹 발표 슬라이드 (11장)</a>
+          </div>
+
+          <div class="cover-stats" aria-label="프로젝트 핵심 지표">
+            <div class="stat"><strong>6단계</strong><span>기온 구간 코디 룰</span></div>
+            <div class="stat"><strong>10도시</strong><span>한·영 실시간 검색</span></div>
+            <div class="stat"><strong>5일</strong><span>연속 예보 연동</span></div>
+            <div class="stat"><strong>2표면</strong><span>모바일 · PC 이원화</span></div>
+          </div>
+
+          <form id="cityForm" class="finder">
+            <label class="sr" for="cityInput">도시 검색</label>
+            <input id="cityInput" name="city" type="search" placeholder="도시를 입력해 바로 체험해 보세요 (서울, 제주, 강릉, 대구…)" autocomplete="off" />
+            <button type="submit">코디 보기</button>
+          </form>
+          <p id="note" class="note" role="status"></p>
+        </div>
+
+        <!-- LIVE INTERACTIVE OUTFIT CARD -->
+        <article class="look" aria-live="polite">
+          <div class="look-head">
+            <span class="live-pill">LIVE PREVIEW</span>
+            <p id="place" class="place">서울 · 맑음</p>
+          </div>
+          <p id="temp" class="temp">18°</p>
+          <p id="feel" class="feel">체감 17° · 습도 48% · 바람 2.4m/s</p>
+          <h2 id="lookTitle">쾌적한 날씨</h2>
+          <ul id="pieces" class="pieces"></ul>
+          <p class="extra-label">같이 챙길 필수 아이템</p>
+          <ul id="extras" class="extras"></ul>
+          <p id="tip" class="tip"></p>
+        </article>
+      </div>
     </section>
 
-    <section class="rail-wrap" aria-label="도시">
-      <div id="cityRail" class="rail"></div>
+    <!-- QUICK CITY RAIL -->
+    <section class="rail-wrap" aria-label="국내 주요 도시 빠른 선택">
+      <div class="container">
+        <span class="rail-title">도시를 누르면 위 표지의 날씨와 코디가 즉시 바뀝니다</span>
+        <div id="cityRail" class="rail"></div>
+      </div>
     </section>
 
-    <section id="day" class="day">
-      <div class="day-copy">
-        <h2>고른 도시의 오늘</h2>
-        <p id="airCopy"></p>
+    <!-- 01. TODAY & 5-DAY FORECAST -->
+    <section id="day" class="sec">
+      <div class="container split-sec">
+        <div class="sec-head">
+          <p class="eyebrow">01 · LIVE WEATHER &amp; FORECAST</p>
+          <h2>고른 도시의 대기질과 5일 예보</h2>
+          <p id="airCopy" class="sec-sub"></p>
+        </div>
+        <ol id="week" class="week"></ol>
       </div>
-      <ol id="week" class="week"></ol>
     </section>
 
-    <section id="surfaces" class="surfaces">
-      <div>
-        <h2>같은 하루, 다른 손</h2>
-        <p>손 안에서는 위에서 아래로 읽고, 책상에서는 날씨와 옷을 나란히 둡니다. 최근 검색과 즐겨찾기는 그 화면 안에서 남습니다.</p>
+    <!-- 02. OUTFIT RECOMMENDATION ENGINE -->
+    <section id="engine" class="sec sec-alt">
+      <div class="container">
+        <div class="sec-head">
+          <p class="eyebrow">02 · OUTFIT ENGINE</p>
+          <h2>6단계 기온 밴드 + 6종 상황 시그널</h2>
+          <p class="sec-sub">기본 의상 4종은 기온 구간으로 결정하고, 비·눈·미세먼지·강풍·자외선·습도 조건에 따라 필수 아이템을 자동 결합합니다.</p>
+        </div>
+        <div class="bands-grid">
+          <div class="band-card"><span class="band-deg">&lt; 5°C</span><strong>패딩 · 목도리 · 장갑 · 니트</strong></div>
+          <div class="band-card"><span class="band-deg">5–9°C</span><strong>코트 · 자켓 · 니트 · 긴팔티</strong></div>
+          <div class="band-card"><span class="band-deg">10–14°C</span><strong>가디건 · 후드 · 긴팔티 · 청바지</strong></div>
+          <div class="band-card highlight"><span class="band-deg">15–19°C</span><strong>긴팔티 · 셔츠 · 얇은 가디건 · 면바지</strong></div>
+          <div class="band-card"><span class="band-deg">20–24°C</span><strong>반팔티 · 얇은 셔츠 · 면바지 · 스니커즈</strong></div>
+          <div class="band-card"><span class="band-deg">≥ 25°C</span><strong>반팔티 · 반바지 · 린넨셔츠 · 샌들</strong></div>
+        </div>
+        <div class="signal-box">
+          <strong>상황 시그널 (6종 복합 조건)</strong>
+          <div class="signal-grid">
+            <span><b>비 (Rain/Drizzle/Thunderstorm)</b> → 우산 · 방수자켓</span>
+            <span><b>눈 (Snow)</b> → 방한부츠 · 방수자켓 + 미끄럼 주의 팁</span>
+            <span><b>미세먼지 나쁨 / 매우 나쁨</b> → 마스크 / KF94 마스크</span>
+            <span><b>강풍 (풍속 7m/s 초과)</b> → 바람막이</span>
+            <span><b>맑고 20° 초과 또는 25° 초과</b> → 선글라스 · 모자</span>
+            <span><b>고습 (습도 80% 초과)</b> → 통풍 좋은 옷</span>
+          </div>
+        </div>
       </div>
-      <div class="surface-links">
-        <a href="./demo.html?mode=mobile">
-          <strong>손 안의 화면</strong>
-          <span>폰 규격으로 도시를 넘기며 봅니다.</span>
-        </a>
-        <a href="./demo.html?mode=pc">
-          <strong>책상 위의 화면</strong>
-          <span>브라우저 너비에서 날씨와 코디를 나눕니다.</span>
-        </a>
-        <a href="./presentation.html">
-          <strong>웹 발표 슬라이드</strong>
-          <span>11장 발표 자료와 실시간 코디 시뮬레이터·발표 대본을 엽니다.</span>
-        </a>
+    </section>
+
+    <!-- 03. UX REFINEMENTS (NIELSEN HEURISTICS) -->
+    <section id="ux" class="sec">
+      <div class="container">
+        <div class="sec-head">
+          <p class="eyebrow">03 · UX REFINEMENTS</p>
+          <h2>닐슨 휴리스틱 기반 사용성 개선</h2>
+          <p class="sec-sub">직접 사용하며 발견한 불편을 제이콥 닐슨의 사용성 휴리스틱 4대 원칙에 매핑해 개선했습니다.</p>
+        </div>
+        <div class="cards-4">
+          <article class="info-card">
+            <span class="tag">사용자 언어 일치</span>
+            <h3>한 · 영 양방향 검색</h3>
+            <p><code>서울</code>·<code>Seoul</code>·<code>seoul</code>을 동일 키로 정규화하고 10대 도시 퀵 시티 칩을 제공합니다.</p>
+          </article>
+          <article class="info-card">
+            <span class="tag">시스템 상태 가시성</span>
+            <h3>쉬머 스켈레톤 로딩</h3>
+            <p>도시 전환 시 카드 높이를 유지하는 스켈레톤 로딩으로 화면 덜컹거림(CLS)을 방지합니다.</p>
+          </article>
+          <article class="info-card">
+            <span class="tag">오류 인식 · 복구</span>
+            <h3>미지원 도시 복구 UX</h3>
+            <p>없는 도시('파리') 입력 시 원인을 안내하고 <b>[서울로 돌아가기]</b> 즉시 복구 경로를 제공합니다.</p>
+          </article>
+          <article class="info-card">
+            <span class="tag">유연성 · 효율성</span>
+            <h3>최근 검색 · 즐겨찾기</h3>
+            <p><code>localStorage</code>에 최근 조회 6개와 별표 즐겨찾기를 유지해 반복 탐색을 단축합니다.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. STACK & ARCHITECTURE -->
+    <section id="stack" class="sec sec-alt">
+      <div class="container">
+        <div class="sec-head">
+          <p class="eyebrow">04 · STACK &amp; ARCHITECTURE</p>
+          <h2>기술 구성 및 정적 배포 설계</h2>
+          <p class="sec-sub">GitHub Pages 정적 호스팅 환경에서도 API 키 노출이나 장애 없이 즉시 시연되도록 경량 ES Module로 구성했습니다.</p>
+        </div>
+        <div class="stack-list">
+          <div class="stack-row"><span class="stack-k">CLIENT</span><span>HTML5 · CSS3 · JavaScript (Vite ES Module 정적 번들)</span></div>
+          <div class="stack-row"><span class="stack-k">LOGIC</span><span>6단계 기온 밴드 · 6종 상황 시그널 · PM10/PM2.5 최악 등급 판정 · localStorage</span></div>
+          <div class="stack-row"><span class="stack-k">DATA</span><span>OpenWeatherMap (Current / 5-Day Forecast / Air Pollution) 구조 기반 국내 10대 도시 시연 데이터</span></div>
+          <div class="stack-row"><span class="stack-k">DELIVERY</span><span>GitHub Pages 정적 배포 (<code>weather-portfolio</code>) + 본 앱 원본 저장소 (<code>OpenWeatherMap</code>) 분리 운영</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. DUAL SURFACES & RESOURCES -->
+    <section id="surfaces" class="sec">
+      <div class="container split-sec">
+        <div class="sec-head">
+          <p class="eyebrow">05 · DEMO &amp; DELIVERABLES</p>
+          <h2>같은 하루, 다른 손 — 시연 및 발표 자료</h2>
+          <p class="sec-sub">
+            손 안의 모바일 화면(세로 흐름 · 2×2 코디)과 책상 위의 PC 화면(2열 대시보드 · 5칸 예보),
+            그리고 11장 웹 발표 슬라이드와 배포용 문서를 바로 열어 보실 수 있습니다.
+          </p>
+        </div>
+        <div class="surface-links">
+          <a href="./demo.html?mode=pc">
+            <strong>💻 책상 위의 화면 (PC 웹 시연)</strong>
+            <span>2열 대시보드와 자동 시연 내레이션으로 날씨와 코디를 나란히 봅니다.</span>
+          </a>
+          <a href="./demo.html?mode=mobile">
+            <strong>📱 손 안의 화면 (모바일 앱 시연)</strong>
+            <span>폰 규격에서 날씨별 고대비 배경, 2×2 코디 카드, 세로 5일 예보를 체험합니다.</span>
+          </a>
+          <a href="./presentation.html">
+            <strong>📊 웹 발표 슬라이드 (11장 · 라이브 시뮬레이터)</strong>
+            <span>발표 대본 패널(N)과 실시간 코디 룰 테스트가 포함된 인터랙티브 발표 자료입니다.</span>
+          </a>
+          <div class="sub-links">
+            <a href="./jaeho-openweathermap-portfolio.pdf" target="_blank" rel="noopener">📑 배포용 포트폴리오 PDF (A4 5p)</a>
+            <a href="./jaeho-openweathermap-presentation.pdf" target="_blank" rel="noopener">📄 발표 슬라이드 PDF (11p)</a>
+            <a href="https://github.com/kim3080/weather-portfolio" target="_blank" rel="noopener">🔗 포트폴리오 GitHub</a>
+            <a href="https://github.com/2024136091-collab/OpenWeatherMap" target="_blank" rel="noopener">💻 앱 소스 GitHub</a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="foot">
-    <p>Jaeho's Dev (김재호) · Weather Style · OpenWeatherMap</p>
-    <div>
-      <a href="https://github.com/kim3080/weather-portfolio" target="_blank" rel="noopener">포트폴리오 GitHub</a>
-      <a href="https://github.com/2024136091-collab/OpenWeatherMap" target="_blank" rel="noopener">앱 소스 GitHub</a>
-      <a href="./presentation.html">발표 슬라이드</a>
-      <a href="./jaeho-openweathermap-presentation.pdf" download>발표 슬라이드 PDF</a>
-      <a href="./jaeho-openweathermap-portfolio.pdf" download>배포용 포트폴리오 PDF</a>
+    <div class="container foot-inner">
+      <div>
+        <strong>김재호 (Jaeho's Dev)</strong>
+        <p>신구대학교 컴퓨터소프트웨어학과 · 학번 2024136091 · 2024136091@g.shingu.ac.kr</p>
+      </div>
+      <div class="foot-links">
+        <a href="https://github.com/kim3080/weather-portfolio" target="_blank" rel="noopener">포트폴리오 GitHub</a>
+        <a href="https://github.com/2024136091-collab/OpenWeatherMap" target="_blank" rel="noopener">앱 소스 GitHub</a>
+        <a href="./presentation.html">발표 슬라이드</a>
+        <a href="./demo.html?mode=pc">실제 시연</a>
+      </div>
     </div>
   </footer>
-
 </body>
 </html>
